@@ -1,6 +1,6 @@
 .section {
   background: var(--background);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 2rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   display: flex;
@@ -25,17 +25,17 @@
 
 .title {
   font-family: var(--title-font);
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   color: var(--text-color);
 }
 
 .pendingBadge {
   background: var(--yellow-capiba);
-  color: var(--background);
-  font-size: 0.8rem;
+  color: var(--on-yellow);
+  font-size: var(--text-sm);
   font-weight: 600;
   padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-lg);
 }
 
 .refreshButton,
@@ -49,8 +49,8 @@
   border: 1px solid var(--border-color);
   background: var(--background);
   color: var(--text-color);
-  border-radius: 8px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -84,8 +84,8 @@
   border: 1px solid var(--border-color);
   background: var(--background);
   color: var(--text-color);
-  border-radius: 8px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -141,7 +141,7 @@
   padding: 0.85rem 1rem;
   background: var(--background-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   cursor: pointer;
   text-align: left;
   transition: border-color 0.2s ease, transform 0.2s ease;
@@ -156,7 +156,7 @@
   position: relative;
   width: 56px;
   height: 56px;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   overflow: hidden;
   flex-shrink: 0;
   background: var(--border-color);
@@ -176,20 +176,20 @@
 
 .itemTitle {
   color: var(--foreground);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   line-height: 1.4;
 }
 
 .meta {
   color: var(--text-color);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   opacity: 0.8;
 }
 
 .statusBadge {
   padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-size: 0.8rem;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
   font-weight: 600;
   border: 2px solid currentColor;
   flex-shrink: 0;
@@ -210,7 +210,7 @@
 .action {
   color: var(--orange-capiba);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   flex-shrink: 0;
 }
 
@@ -220,7 +220,7 @@
   }
 
   .title {
-    font-size: 1.25rem;
+    font-size: var(--text-lg);
   }
 }
 

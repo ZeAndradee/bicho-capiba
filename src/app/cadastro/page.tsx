@@ -11,15 +11,17 @@ import {
   UserSignupFormData,
 } from "@/validators/auth/userSignup";
 import { useAuth } from "@/contexts/AuthContext";
+import { useRedirectIfAuthenticated } from "@/hooks/useRedirectIfAuthenticated";
 import { handleApiError, ErrorState } from "@/utils/ErrorHandler";
 import { formatUrlParam } from "@/utils/formatters";
 import styles from "./page.module.css";
 
 function SignupForm() {
-  const { signup, isLoading } = useAuth();
+  const { signup, isSubmitting } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect");
+  useRedirectIfAuthenticated(redirectTo);
   const [formData, setFormData] = useState<UserSignupFormData>({
     firstName: "",
     lastName: "",
@@ -112,6 +114,8 @@ function SignupForm() {
               <input
                 type="text"
                 id="firstName"
+                aria-invalid={Boolean(errors.firstName)}
+                aria-describedby={errors.firstName ? "firstName-error" : undefined}
                 name="firstName"
                 value={formData.firstName}
                 onChange={handleInputChange}
@@ -119,7 +123,7 @@ function SignupForm() {
                 required
               />
               {errors.firstName && (
-                <span className={styles.error}>{errors.firstName}</span>
+                <span id="firstName-error" className={styles.error}>{errors.firstName}</span>
               )}
             </div>
 
@@ -128,6 +132,8 @@ function SignupForm() {
               <input
                 type="text"
                 id="lastName"
+                aria-invalid={Boolean(errors.lastName)}
+                aria-describedby={errors.lastName ? "lastName-error" : undefined}
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleInputChange}
@@ -135,7 +141,7 @@ function SignupForm() {
                 required
               />
               {errors.lastName && (
-                <span className={styles.error}>{errors.lastName}</span>
+                <span id="lastName-error" className={styles.error}>{errors.lastName}</span>
               )}
             </div>
           </div>
@@ -145,6 +151,8 @@ function SignupForm() {
             <input
               type="email"
               id="email"
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "email-error" : undefined}
               name="email"
               value={formData.email}
               onChange={handleInputChange}
@@ -152,7 +160,7 @@ function SignupForm() {
               required
             />
             {errors.email && (
-              <span className={styles.error}>{errors.email}</span>
+              <span id="email-error" className={styles.error}>{errors.email}</span>
             )}
           </div>
 
@@ -162,6 +170,8 @@ function SignupForm() {
               <input
                 type={showPassword ? "text" : "password"}
                 id="password"
+                aria-invalid={Boolean(errors.password)}
+                aria-describedby={errors.password ? "password-error" : undefined}
                 name="password"
                 value={formData.password}
                 onChange={handleInputChange}
@@ -172,12 +182,14 @@ function SignupForm() {
                 type="button"
                 className={styles.passwordToggle}
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                aria-pressed={showPassword}
               >
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
             {errors.password && (
-              <span className={styles.error}>{errors.password}</span>
+              <span id="password-error" className={styles.error}>{errors.password}</span>
             )}
           </div>
 
@@ -187,6 +199,8 @@ function SignupForm() {
               <input
                 type={showConfirmPassword ? "text" : "password"}
                 id="confirmPassword"
+                aria-invalid={Boolean(errors.confirmPassword)}
+                aria-describedby={errors.confirmPassword ? "confirmPassword-error" : undefined}
                 name="confirmPassword"
                 value={formData.confirmPassword}
                 onChange={handleInputChange}
@@ -197,12 +211,14 @@ function SignupForm() {
                 type="button"
                 className={styles.passwordToggle}
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                aria-label={showConfirmPassword ? "Ocultar senha" : "Mostrar senha"}
+                aria-pressed={showConfirmPassword}
               >
                 {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
             {errors.confirmPassword && (
-              <span className={styles.error}>{errors.confirmPassword}</span>
+              <span id="confirmPassword-error" className={styles.error}>{errors.confirmPassword}</span>
             )}
           </div>
 
@@ -217,28 +233,38 @@ function SignupForm() {
               />
               <span className={styles.checkboxText}>
                 Eu concordo com os{" "}
-                <Link href="/termos" className={styles.link}>
+                <Link
+                  href="/legal/termos"
+                  className={styles.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Termos de Uso
                 </Link>{" "}
                 e{" "}
-                <Link href="/privacidade" className={styles.link}>
+                <Link
+                  href="/legal/privacidade"
+                  className={styles.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Política de Privacidade
                 </Link>
               </span>
             </label>
             {errors.agreeToTerms && (
-              <span className={styles.error}>{errors.agreeToTerms}</span>
+              <span id="agreeToTerms-error" className={styles.error}>{errors.agreeToTerms}</span>
             )}
           </div>
 
           <Button
             variant="primary"
-            color="green"
+            color="orange"
             size="large"
-            disabled={isLoading}
+            disabled={isSubmitting}
             onClick={handleSubmit}
           >
-            {isLoading ? "Criando conta..." : "Criar conta"}
+            {isSubmitting ? "Criando conta..." : "Criar conta"}
           </Button>
         </form>
 

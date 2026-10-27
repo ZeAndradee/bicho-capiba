@@ -27,7 +27,7 @@
 }
 
 .size-sm .fallbackText {
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 
 .size-md {
@@ -36,7 +36,7 @@
 }
 
 .size-md .fallbackText {
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .size-lg {
@@ -45,7 +45,7 @@
 }
 
 .size-lg .fallbackText {
-  font-size: 18px;
+  font-size: var(--text-md);
 }
 
 .size-xl {
@@ -54,7 +54,7 @@
 }
 
 .size-xl .fallbackText {
-  font-size: 32px;
+  font-size: var(--text-2xl);
 }
 
 .radius-none {
@@ -66,11 +66,11 @@
 }
 
 .radius-md {
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .radius-lg {
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .radius-full {
@@ -172,4 +172,11 @@
 .size-xl .cameraIcon {
   width: 32px;
   height: 32px;
+}
+
+.button {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  appearance: none;
 }

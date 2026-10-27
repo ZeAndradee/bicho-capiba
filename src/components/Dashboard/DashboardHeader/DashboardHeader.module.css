@@ -1,6 +1,6 @@
 .header {
   background: var(--background);
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--border-color);
   padding: 2rem 0;
 }
 
@@ -19,14 +19,14 @@
 
 .titleSection h1 {
   font-family: var(--title-font);
-  font-size: 2rem;
+  font-size: var(--text-2xl);
   color: var(--text-color);
   margin-bottom: 0.5rem;
 }
 
 .subtitle {
-  color: #666;
-  font-size: 1rem;
+  color: var(--text-muted);
+  font-size: var(--text-base);
 }
 
 @media (max-width: 768px) {
@@ -37,7 +37,7 @@
   }
 
   .titleSection h1 {
-    font-size: 1.5rem;
+    font-size: var(--text-xl);
   }
 
   .settingsButton {

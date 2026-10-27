@@ -14,7 +14,7 @@
 
 .modal {
   background: var(--background);
-  border-radius: 1rem;
+  border-radius: var(--radius-lg);
   animation: modalSlideIn 0.3s ease-out;
   width: 100%;
   max-width: 700px;
@@ -40,7 +40,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 2rem 2rem 1rem 2rem;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--border-color);
   flex-shrink: 0;
 }
 
@@ -52,7 +52,7 @@
 
 .title {
   font-family: var(--title-font);
-  font-size: 1.6rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   color: var(--text-color);
   margin: 0;
@@ -62,11 +62,11 @@
 .closeButton {
   background: none;
   border: none;
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   color: var(--text-color);
   cursor: pointer;
   padding: 0.5rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   transition: background-color 0.2s ease;
   display: flex;
   align-items: center;
@@ -97,9 +97,9 @@
 
 .statusBadge {
   padding: 0.5rem 1rem;
-  border-radius: 1.5rem;
+  border-radius: var(--radius-lg);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   border: 2px solid;
 }
 
@@ -111,7 +111,7 @@
 
 .processTitle {
   font-family: var(--title-font);
-  font-size: 1.3rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--text-color);
   margin: 0;
@@ -125,8 +125,8 @@
 }
 
 .dateText {
-  font-size: 0.85rem;
-  color: #6b7280;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -136,7 +136,7 @@
   justify-content: center;
   padding: 1.5rem;
   background: var(--background-secondary);
-  border-radius: 1rem;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
   position: relative;
 }
@@ -159,7 +159,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   transition: all 0.3s ease;
   position: relative;
   z-index: 3;
@@ -179,8 +179,8 @@
 
 .stepPending {
   background: var(--background);
-  color: rgba(221, 67, 25, 0.4);
-  border: 2px solid rgba(221, 67, 25, 0.3);
+  color: rgba(204, 61, 20, 0.4);
+  border: 2px solid rgba(204, 61, 20, 0.3);
 }
 
 .stepRejected {
@@ -208,7 +208,7 @@
 }
 
 .stepText {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-color);
   line-height: 1.3;
@@ -245,13 +245,13 @@
 .nextStepsContent {
   background: var(--background-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   padding: 1.5rem;
 }
 
 .nextStepsTitle {
   font-family: var(--title-font);
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--text-color);
   margin: 0 0 1rem 0;
@@ -277,18 +277,18 @@
   font-weight: bold;
   position: absolute;
   left: 0;
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
 }
 
 .estimatedTime {
   margin: 0;
   padding: 1rem;
-  background: rgba(221, 67, 25, 0.1);
-  border-radius: 0.5rem;
+  background: rgba(204, 61, 20, 0.1);
+  border-radius: var(--radius-sm);
   border: 1px solid;
   border-color: var(--orange-capiba);
   color: var(--text-color);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -296,7 +296,7 @@
 
 .estimatedTimeIcon {
   color: var(--orange-capiba);
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   flex-shrink: 0;
 }
 
@@ -344,7 +344,7 @@
 .approvedMessage {
   background: rgba(34, 197, 94, 0.1);
   border: 1px solid #21944d;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   padding: 1.5rem;
 }
 
@@ -352,28 +352,28 @@
   margin: 0;
   color: #166534;
   line-height: 1.5;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .contactInfo {
   margin: 0;
   color: var(--text-color);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
 }
 
 .rejectionSection {
   background: rgba(220, 38, 38, 0.1);
   border: 1px solid rgba(220, 38, 38, 0.3);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   padding: 1.5rem;
 }
 
 .rejectionTitle {
   font-family: var(--title-font);
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   font-weight: 600;
-  color: #991b1b;
+  color: var(--danger-strong);
   margin: 0 0 1rem 0;
 }
 
@@ -383,21 +383,21 @@
 
 .rejectionText {
   margin: 0;
-  color: #991b1b;
+  color: var(--danger-strong);
   line-height: 1.5;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .contactSection {
   background: var(--background-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   padding: 1.5rem;
 }
 
 .contactTitle {
   font-family: var(--title-font);
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--text-color);
   margin: 0 0 1rem 0;
@@ -414,12 +414,12 @@
   align-items: center;
   gap: 0.75rem;
   color: var(--text-color);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .contactIcon {
   color: var(--orange-capiba);
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 @keyframes sheetSlideIn {
@@ -451,7 +451,7 @@
   }
 
   .title {
-    font-size: 1.4rem;
+    font-size: var(--text-xl);
   }
 
   .content {
@@ -460,7 +460,7 @@
   }
 
   .processTitle {
-    font-size: 1.2rem;
+    font-size: var(--text-lg);
   }
 
   .animalInfo {
@@ -474,11 +474,11 @@
   .stepIcon {
     width: 2.5rem;
     height: 2.5rem;
-    font-size: 1rem;
+    font-size: var(--text-base);
   }
 
   .stepText {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     max-width: 70px;
   }
 
@@ -513,7 +513,7 @@
   }
 
   .title {
-    font-size: 1.2rem;
+    font-size: var(--text-lg);
     line-height: 1.3;
   }
 
@@ -523,7 +523,7 @@
   }
 
   .processTitle {
-    font-size: 1.1rem;
+    font-size: var(--text-md);
   }
 
   .animalInfo {
@@ -547,12 +547,12 @@
   .stepIcon {
     width: 2.25rem;
     height: 2.25rem;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     flex-shrink: 0;
   }
 
   .stepText {
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     align-self: center;
     max-width: none;
   }
@@ -574,6 +574,6 @@
   }
 
   .dateText {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
   }
 }

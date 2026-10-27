@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, ReactNode } from "react";
+import { useState, useEffect, useRef, useCallback, ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { IoClose } from "react-icons/io5";
 import { FaArrowRight, FaClock, FaCheck } from "react-icons/fa";
@@ -242,6 +242,8 @@ function Field({
   );
 }
 
+const TITLE_ID = "adoption-modal-title";
+
 export default function AdoptionModal({
   isOpen,
   onClose,
@@ -261,7 +263,22 @@ export default function AdoptionModal({
     Record<string, string>
   >({});
   const bodyRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
   const hasEdited = useRef(false);
+
+  const requestClose = useCallback(() => {
+    const hasProgress =
+      currentStep === "form" && (hasEdited.current || formStep > 0);
+    if (
+      hasProgress &&
+      !window.confirm(
+        "Sair agora? As respostas desta solicitação serão perdidas."
+      )
+    ) {
+      return;
+    }
+    onClose();
+  }, [currentStep, formStep, onClose]);
 
   useEffect(() => {
     if (isOpen) {
@@ -294,22 +311,56 @@ export default function AdoptionModal({
   }, [isOpen, isAuthenticated, isOng]);
 
   useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        requestClose();
+        return;
+      }
+
+      if (e.key !== "Tab" || !modalRef.current) return;
+
+      const focusable = modalRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (
+        e.shiftKey &&
+        (active === first || !modalRef.current.contains(active))
+      ) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
 
     if (isOpen) {
-      document.addEventListener("keydown", handleEscape);
+      document.addEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "hidden";
     }
 
     return () => {
-      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, requestClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    modalRef.current?.focus();
+
+    return () => {
+      previouslyFocused?.focus?.();
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: 0 });
@@ -317,7 +368,7 @@ export default function AdoptionModal({
 
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
-      onClose();
+      requestClose();
     }
   };
 
@@ -427,7 +478,9 @@ export default function AdoptionModal({
   const renderAuthStep = () => (
     <div className={styles.authModalContent}>
       <div className={styles.authHero}>
-        <h2 className={styles.authTitle}>Quer adotar esse pet?</h2>
+        <h2 id={TITLE_ID} className={styles.authTitle}>
+          Quer adotar esse pet?
+        </h2>
         <p className={styles.authSubtitle}>
           Para adotar {animal.sexo === "M" ? "o" : "a"} {animal.nome}, você
           precisa fazer login ou criar uma conta
@@ -456,7 +509,9 @@ export default function AdoptionModal({
 
   const renderSuccessStep = () => (
     <div className={styles.successContent}>
-      <h2 className={styles.successTitle}>Solicitação Enviada!</h2>
+      <h2 id={TITLE_ID} className={styles.successTitle}>
+        Solicitação Enviada!
+      </h2>
       <div className={styles.successText}>
         <p>
           Sua solicitação de adoção para {animal.sexo === "M" ? "o" : "a"}{" "}
@@ -521,7 +576,9 @@ export default function AdoptionModal({
   const renderExplanationStep = () => (
     <div className={styles.explanationContent}>
       <div className={styles.explanationTitleContainer}>
-        <h3 className={styles.explanationTitle}>Como funciona?</h3>
+        <h2 id={TITLE_ID} className={styles.explanationTitle}>
+          Como funciona?
+        </h2>
         <div className={styles.explanationTitleSpacer}></div>
       </div>
       <div className={styles.explanationText}>
@@ -917,13 +974,13 @@ export default function AdoptionModal({
           <span className={styles.stepCounter}>
             Etapa {formStep + 1} de {STEPS.length}
           </span>
-          <h2 className={styles.title}>
+          <h2 id={TITLE_ID} className={styles.title}>
             Adotar {animal.sexo === "M" ? "o" : "a"} {animal.nome}
           </h2>
         </div>
         <button
           className={styles.closeButton}
-          onClick={onClose}
+          onClick={requestClose}
           type="button"
           aria-label="Fechar"
         >
@@ -1002,6 +1059,9 @@ export default function AdoptionModal({
         } ${currentStep === "form" ? styles.modalForm : ""}`}
         role="dialog"
         aria-modal="true"
+        aria-labelledby={TITLE_ID}
+        ref={modalRef}
+        tabIndex={-1}
       >
         {currentStep === "auth"
           ? renderAuthStep()

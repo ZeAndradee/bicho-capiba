@@ -19,12 +19,12 @@
 
 .filterButton {
   padding: 0.5rem 1rem;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-strong);
   background: var(--background);
   color: var(--text-color);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   transition: all 0.2s ease;
 }
 
@@ -43,12 +43,12 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-strong);
   background: var(--background);
   color: var(--text-color);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   transition: all 0.2s ease;
 }
 
@@ -77,12 +77,12 @@
 .emptyState {
   text-align: center;
   padding: 3rem 1rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .emptyState p {
   margin-bottom: 1rem;
-  font-size: 1.1rem;
+  font-size: var(--text-md);
 }
 
 .addButton {
@@ -90,14 +90,14 @@
   background: var(--orange-capiba);
   color: white;
   padding: 0.75rem 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   font-weight: 500;
   transition: background-color 0.2s ease;
 }
 
 .addButton:hover {
-  background: #c23a15;
+  background: var(--orange-capiba-hover);
 }
 
 .grid {
@@ -108,7 +108,7 @@
 
 .card {
   background: var(--background);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -139,8 +139,8 @@
   top: 0.75rem;
   right: 0.75rem;
   padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.8rem;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
   font-weight: 500;
   text-transform: uppercase;
 }
@@ -156,7 +156,7 @@
 }
 
 .status.adopted {
-  background: rgba(221, 67, 25, 0.9);
+  background: rgba(204, 61, 20, 0.9);
   color: white;
 }
 
@@ -166,7 +166,7 @@
 
 .name {
   font-family: var(--title-font);
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   color: var(--text-color);
   margin-bottom: 0.5rem;
 }
@@ -175,8 +175,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #666;
-  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
   margin-bottom: 1rem;
 }
 
@@ -194,7 +194,7 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: none;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -220,12 +220,23 @@
 }
 
 .deleteButton {
-  background: rgba(221, 67, 25, 0.1);
+  background: rgba(204, 61, 20, 0.1);
   color: var(--orange-capiba);
 }
 
 .deleteButton:hover {
-  background: rgba(221, 67, 25, 0.2);
+  background: rgba(204, 61, 20, 0.2);
+}
+
+.deleteButton:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.deleteError {
+  margin-bottom: 1rem;
+  color: #b3360f;
+  font-size: var(--text-sm);
 }
 
 @media (max-width: 768px) {
@@ -245,7 +256,7 @@
 
   .filterButton,
   .refreshButton {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     padding: 0.4rem 0.8rem;
   }
 }

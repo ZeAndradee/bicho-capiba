@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import Link from "next/link";
 import styles from "./Button.module.css";
 
 interface ButtonProps {
@@ -11,18 +12,20 @@ interface ButtonProps {
   onClick?: () => void;
   disabled?: boolean;
   className?: string;
+  href?: string;
 }
 
 export default function Button({
   children,
   variant = "primary",
   size = "medium",
-  color = "yellow",
+  color = "orange",
   icon,
   iconPosition = "right",
   onClick,
   disabled = false,
   className = "",
+  href,
 }: ButtonProps) {
   const buttonClasses = [
     styles.button,
@@ -34,6 +37,30 @@ export default function Button({
     .filter(Boolean)
     .join(" ");
 
+  const content = (
+    <>
+      {icon && iconPosition === "left" && (
+        <span className={styles.icon} aria-hidden="true">
+          {icon}
+        </span>
+      )}
+      <span className={styles.text}>{children}</span>
+      {icon && iconPosition === "right" && (
+        <span className={styles.icon} aria-hidden="true">
+          {icon}
+        </span>
+      )}
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link href={href} className={buttonClasses} onClick={onClick}>
+        {content}
+      </Link>
+    );
+  }
+
   return (
     <button
       className={buttonClasses}
@@ -41,13 +68,7 @@ export default function Button({
       disabled={disabled}
       type="button"
     >
-      {icon && iconPosition === "left" && (
-        <span className={styles.icon}>{icon}</span>
-      )}
-      <span className={styles.text}>{children}</span>
-      {icon && iconPosition === "right" && (
-        <span className={styles.icon}>{icon}</span>
-      )}
+      {content}
     </button>
   );
 }

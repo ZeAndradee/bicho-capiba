@@ -156,7 +156,7 @@ export default function ImageCrop({
           </Button>
           <Button
             variant="primary"
-            color="yellow"
+            color="orange"
             onClick={handleCropComplete}
             icon={<IoCrop />}
             iconPosition="left"

@@ -14,7 +14,7 @@
 
 .modal {
   background: var(--background);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   max-width: 90vw;
   max-height: 90vh;
   width: 800px;
@@ -29,12 +29,12 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .title {
   font-family: var(--title-font);
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   color: var(--text-color);
   margin: 0;
 }
@@ -43,13 +43,13 @@
   background: transparent;
   border: none;
   color: var(--text-color);
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   cursor: pointer;
   padding: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   transition: all 0.2s ease;
 }
 
@@ -83,7 +83,7 @@
   display: flex;
   gap: 1rem;
   padding: 1.5rem;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--border-color);
   justify-content: flex-end;
 }
 
@@ -98,7 +98,7 @@
   }
 
   .title {
-    font-size: 1.25rem;
+    font-size: var(--text-lg);
   }
 
   .cropContainer {
@@ -117,11 +117,11 @@
 
 @media (max-width: 480px) {
   .title {
-    font-size: 1.1rem;
+    font-size: var(--text-md);
   }
 
   .closeButton {
-    font-size: 1.25rem;
+    font-size: var(--text-lg);
   }
 
   .cropContainer {

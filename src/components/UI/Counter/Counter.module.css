@@ -48,13 +48,13 @@
 
 .value {
   font-family: var(--title-font);
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   color: var(--foreground);
   font-variant-numeric: tabular-nums;
 }
 
 .unit {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
 }

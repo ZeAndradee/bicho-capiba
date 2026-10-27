@@ -1,13 +1,13 @@
 .statsContainer {
   background: var(--background);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 2rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .title {
   font-family: var(--title-font);
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   color: var(--text-color);
   margin-bottom: 1.5rem;
 }
@@ -23,7 +23,7 @@
   align-items: center;
   gap: 1rem;
   padding: 1.5rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--background-secondary);
   transition: transform 0.2s ease;
 }
@@ -50,13 +50,13 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--background);
   color: var(--text-color);
 }
 
 .orange .statIcon {
-  background: rgba(221, 67, 25, 0.1);
+  background: rgba(204, 61, 20, 0.1);
   color: var(--orange-capiba);
 }
 
@@ -76,15 +76,15 @@
 
 .statValue {
   font-family: var(--title-font);
-  font-size: 1.75rem;
+  font-size: var(--text-2xl);
   font-weight: 600;
   color: var(--text-color);
   margin-bottom: 0.25rem;
 }
 
 .statTitle {
-  color: #666;
-  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
   margin: 0;
 }
 
@@ -103,11 +103,11 @@
   }
 
   .statValue {
-    font-size: 1.5rem;
+    font-size: var(--text-xl);
   }
 
   .title {
-    font-size: 1.25rem;
+    font-size: var(--text-lg);
     margin-bottom: 1rem;
   }
 }

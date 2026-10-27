@@ -84,7 +84,7 @@
 }
 
 .adoptionTitle {
-  font-size: 2.5rem;
+  font-size: var(--text-3xl);
   font-weight: 600;
   font-family: var(--title-font);
   color: #77f0a8;
@@ -92,15 +92,15 @@
 }
 
 .donationTitle {
-  font-size: 2.5rem;
+  font-size: var(--text-3xl);
   font-weight: 600;
   font-family: var(--title-font);
-  color: #c72b00;
+  color: var(--on-yellow);
   margin-bottom: 20px;
 }
 
 .adoptionSubtitle {
-  font-size: 1.125rem;
+  font-size: var(--text-md);
   font-family: var(--body-font);
   color: #fff;
   margin-bottom: 30px;
@@ -108,20 +108,22 @@
 }
 
 .donationSubtitle {
-  font-size: 1.125rem;
+  font-size: var(--text-md);
   font-family: var(--body-font);
-  color: #fff;
+  color: var(--on-yellow);
   margin-bottom: 30px;
   line-height: 1.6;
 }
 
 .adoptionButton {
+  width: fit-content;
+  text-decoration: none;
   background-color: #56c984;
   color: #003515;
   border: none;
   padding: 15px 30px;
-  border-radius: 8px;
-  font-size: 1.125rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
   font-family: var(--body-font);
   font-weight: 600;
   cursor: pointer;
@@ -136,12 +138,14 @@
 }
 
 .donationButton {
+  width: fit-content;
+  text-decoration: none;
   background-color: var(--orange-capiba);
   color: #fff;
   border: none;
   padding: 15px 30px;
-  border-radius: 8px;
-  font-size: 1.125rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
   font-family: var(--body-font);
   font-weight: 600;
   cursor: pointer;
@@ -152,7 +156,7 @@
 }
 
 .donationButton:hover {
-  background-color: #c73b15;
+  background-color: var(--orange-capiba-hover);
 }
 
 @media (max-width: 768px) {

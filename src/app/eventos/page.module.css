@@ -85,8 +85,8 @@
   gap: 8px;
   margin-top: 0.5rem;
   padding: 14px 24px;
-  border-radius: 10px;
-  background: var(--foreground);
+  border-radius: var(--radius-md);
+  background: var(--orange-capiba);
   color: white;
   font-weight: 600;
   transition: background-color 0.2s ease;
@@ -97,7 +97,7 @@
 }
 
 .heroAction:hover {
-  background: var(--orange-capiba);
+  background: var(--orange-capiba-hover);
 }
 
 .heroAction:hover svg {
@@ -120,7 +120,7 @@
   margin-top: 4.5rem;
   padding: 2.5rem 1.5rem;
   border: 2px dashed var(--border-color);
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   text-align: center;
 }
 
@@ -140,7 +140,7 @@
 .comingSoonText {
   max-width: 460px;
   color: var(--text-color);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   line-height: 1.6;
 }
 

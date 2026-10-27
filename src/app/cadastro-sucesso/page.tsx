@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -18,7 +17,7 @@ function CadastroSucessoContent() {
           <div className={styles.successImage}>
             <Image
               src="/images/OngSuccess.png"
-              alt="ONG Success"
+              alt=""
               width={200}
               height={200}
               priority
@@ -29,26 +28,28 @@ function CadastroSucessoContent() {
             Sua ONG foi cadastrada com sucesso!
           </h2>
           <p className={styles.description}>
-            Agora que a sua ONG está registrada na nossa plataforma, vamos
-            continuar configurando seu perfil.
+            Agora que a sua ONG está registrada na nossa plataforma, cadastre
+            o primeiro animal para ele aparecer para quem quer adotar.
           </p>
           <div className={styles.actions}>
-            <Link href="/perfil">
-              <Button variant="outline" color="green" size="large">
-                Ir para o Perfil
-              </Button>
-            </Link>
-            <Link href="/animais/adicionar">
-              <Button
-                variant="primary"
-                color="green"
-                size="large"
-                icon={<FaArrowRight />}
-                iconPosition="right"
-              >
-                Continuar
-              </Button>
-            </Link>
+            <Button
+              href="/ong/dashboard"
+              variant="outline"
+              color="orange"
+              size="large"
+            >
+              Ir para o Painel
+            </Button>
+            <Button
+              href="/ong/animal/criar"
+              variant="primary"
+              color="orange"
+              size="large"
+              icon={<FaArrowRight />}
+              iconPosition="right"
+            >
+              Cadastrar animal
+            </Button>
           </div>
         </div>
       </div>

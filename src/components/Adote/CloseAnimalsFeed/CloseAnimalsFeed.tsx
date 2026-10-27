@@ -1,24 +1,26 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import AnimalCard from "@/components/UI/AnimalsCard/AnimalCard";
-import { formatAge } from "@/utils/formatters";
+import { formatAge, formatPorte } from "@/utils/formatters";
 import Filter, { FilterOption } from "@/components/UI/Filter/Filter";
+import SpeciesFilter from "@/components/Adote/Filters/SpeciesFilter";
 import CloseAnimalsFeedSkeleton from "@/components/UI/Skeletons/CloseAnimalsFeedSkeleton";
 import AnimalCardSkeleton from "@/components/UI/Skeletons/AnimalCardSkeleton";
-import { fetchAnimals } from "@/services/Animals/Animal";
+import { fetchAnimalFilters, fetchAnimals } from "@/services/Animals/Animal";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { useUserLocation } from "@/hooks/useUserLocation";
+import { useSlowLoading } from "@/hooks/useSlowLoading";
+import {
+  LoadError,
+  SlowLoadingNotice,
+} from "@/components/UI/LoadState/LoadState";
 import { formatDistance, getDistanceKm } from "@/utils/geo";
 import {
   FaMars,
   FaVenus,
   FaLocationDot,
-  FaDog,
-  FaCat,
-  FaHorse,
-  FaFeather,
-  FaCarrot,
   FaRotateLeft,
   FaPaw,
 } from "react-icons/fa6";
@@ -26,27 +28,50 @@ import { LiaBirthdayCakeSolid } from "react-icons/lia";
 
 import styles from "./CloseAnimalsFeed.module.css";
 
-interface Filters {
-  idade: string;
-  sexo: string;
-  distance: string;
-  especie: string;
+const FILTER_KEYS = ["especie", "idade", "sexo", "distancia"] as const;
+type FilterKey = (typeof FILTER_KEYS)[number];
+type Filters = Record<FilterKey, string>;
+
+type NamedField = string | { nome: string } | null | undefined;
+
+interface FeedAnimal {
+  uuid: string;
+  nome: string;
+  sexo: "M" | "F";
+  dataNascimento?: string;
+  porte?: string;
+  raca?: NamedField;
+  especie?: NamedField;
+  fotos?: Array<{ url: string }>;
+  ong?: {
+    bairro?: string;
+    cidade?: string;
+    latitude?: string | null;
+    longitude?: string | null;
+  };
+  isLiked: boolean;
 }
 
-const speciesMap: { [key: string]: string } = {
-  Cachorro: "dog",
-  Gato: "cat",
-  Cavalo: "horse",
-  Pássaro: "bird",
-  Coelho: "rabbit",
+const nameOf = (field: NamedField) =>
+  (typeof field === "string" ? field : field?.nome) ?? "";
+
+// Faixas em anos completos: [mínimo, máximo).
+const ageRanges: Record<string, [number, number]> = {
+  filhote: [0, 1],
+  jovem: [1, 3],
+  adulto: [3, 8],
+  idoso: [8, Infinity],
 };
 
 const ageOptions: FilterOption[] = [
-  { value: "meses", label: "Filhotes (meses)", icon: <LiaBirthdayCakeSolid /> },
-  { value: "1 ano", label: "1 ano" },
-  { value: "2 anos", label: "2 anos" },
-  { value: "3 anos", label: "3 anos" },
-  { value: "4 anos", label: "4+ anos" },
+  {
+    value: "filhote",
+    label: "Filhote (até 1 ano)",
+    icon: <LiaBirthdayCakeSolid />,
+  },
+  { value: "jovem", label: "Jovem (1 a 3 anos)" },
+  { value: "adulto", label: "Adulto (3 a 8 anos)" },
+  { value: "idoso", label: "Idoso (8+ anos)" },
 ];
 
 const genderOptions: FilterOption[] = [
@@ -61,68 +86,66 @@ const distanceOptions: FilterOption[] = [
   { value: "50", label: "Até 50km" },
 ];
 
-const speciesOptions: FilterOption[] = [
-  { value: "dog", label: "Cachorro", icon: <FaDog /> },
-  { value: "cat", label: "Gato", icon: <FaCat /> },
-  { value: "horse", label: "Cavalo", icon: <FaHorse /> },
-  { value: "bird", label: "Pássaro", icon: <FaFeather /> },
-  { value: "rabbit", label: "Coelho", icon: <FaCarrot /> },
-];
+const getAgeInYears = (birthDate?: string) => {
+  if (!birthDate) return null;
+  const birth = new Date(birthDate);
+  if (Number.isNaN(birth.getTime())) return null;
+  return (Date.now() - birth.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+};
 
 const CloseAnimalsFeed = () => {
-  const [animals, setAnimals] = useState<
-    Array<{
-      uuid: string;
-      nome: string;
-      sexo: "M" | "F";
-      idade: string;
-      dataNascimento?: string;
-      raca: { nome: string };
-      especie: string;
-      fotos?: Array<{ url: string }>;
-      ong?: {
-        bairro?: string;
-        cidade?: string;
-        latitude?: string | null;
-        longitude?: string | null;
-      };
-      isLiked: boolean;
-    }>
-  >([]);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const filters = useMemo<Filters>(
+    () =>
+      Object.fromEntries(
+        FILTER_KEYS.map((key) => [key, searchParams.get(key) ?? ""])
+      ) as Filters,
+    [searchParams]
+  );
+
+  const [animals, setAnimals] = useState<FeedAnimal[]>([]);
+  const [species, setSpecies] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [loadMoreError, setLoadMoreError] = useState(false);
+  const isSlow = useSlowLoading(loading);
   const { location } = useUserLocation();
   const [loadingMore, setLoadingMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [hasMoreData, setHasMoreData] = useState(true);
-  const [filters, setFilters] = useState<Filters>({
-    idade: "",
-    sexo: "",
-    distance: "",
-    especie: "",
-  });
 
   const loadAnimals = useCallback(
     async (page: number = 1, reset: boolean = false) => {
       try {
         if (page === 1) {
           setLoading(true);
+          setLoadError(false);
         } else {
           setLoadingMore(true);
+          setLoadMoreError(false);
         }
 
-        const { animals: newAnimals } = await fetchAnimals(page, 10);
+        const { animals: newAnimals, pagination } = await fetchAnimals(
+          page,
+          10
+        );
 
-        setAnimals((prev) => {
-          if (reset) {
-            return newAnimals;
-          } else {
-            return [...prev, ...newAnimals];
-          }
-        });
-
-        setHasMoreData(newAnimals.length > 0);
+        setAnimals((prev) => (reset ? newAnimals : [...prev, ...newAnimals]));
+        setHasMoreData(
+          pagination?.lastPage
+            ? page < pagination.lastPage
+            : newAnimals.length > 0
+        );
       } catch (error) {
         console.error("Failed to fetch animals:", error);
+        if (page === 1) {
+          setLoadError(true);
+        } else {
+          setLoadMoreError(true);
+        }
       } finally {
         setLoading(false);
         setLoadingMore(false);
@@ -132,10 +155,10 @@ const CloseAnimalsFeed = () => {
   );
 
   const handleLoadMore = useCallback(() => {
-    if (!loadingMore && hasMoreData) {
+    if (!loadingMore && hasMoreData && !loadMoreError) {
       setCurrentPage((prev) => prev + 1);
     }
-  }, [loadingMore, hasMoreData]);
+  }, [loadingMore, hasMoreData, loadMoreError]);
 
   const observerRef = useIntersectionObserver({
     onIntersect: handleLoadMore,
@@ -147,10 +170,28 @@ const CloseAnimalsFeed = () => {
   }, [loadAnimals]);
 
   useEffect(() => {
+    fetchAnimalFilters()
+      .then((data: { especies?: Array<{ nome: string }> }) =>
+        setSpecies((data?.especies ?? []).map((especie) => especie.nome))
+      )
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
     if (currentPage > 1) {
       loadAnimals(currentPage, false);
     }
   }, [currentPage, loadAnimals]);
+
+  const hasActiveFilters = FILTER_KEYS.some((key) => filters[key] !== "");
+
+  // A API não filtra no servidor: com filtro ativo, carrega todas as páginas
+  // para a contagem e os resultados não dependerem do scroll.
+  useEffect(() => {
+    if (hasActiveFilters && !loading) {
+      handleLoadMore();
+    }
+  }, [hasActiveFilters, loading, handleLoadMore]);
 
   const handleFavoriteClick = (animalId: string) => {
     setAnimals((prev) =>
@@ -162,162 +203,182 @@ const CloseAnimalsFeed = () => {
     );
   };
 
-  const handleFilterChange = (filterType: keyof Filters, value: string) => {
-    setFilters((prev) => ({
-      ...prev,
-      [filterType]: value,
-    }));
+  const setFilter = (key: FilterKey, value: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value) {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, {
+      scroll: false,
+    });
   };
 
   const resetFilters = () => {
-    setFilters({
-      idade: "",
-      sexo: "",
-      distance: "",
-      especie: "",
-    });
-    setCurrentPage(1);
-    loadAnimals(1, true);
+    router.replace(pathname, { scroll: false });
   };
 
-  const hasActiveFilters = Object.values(filters).some(
-    (filter) => filter !== ""
+  const visibleAnimals = useMemo(() => {
+    const range = ageRanges[filters.idade];
+
+    return animals
+      .map((animal) => ({
+        ...animal,
+        distanceKm: getDistanceKm(
+          location,
+          animal.ong?.latitude,
+          animal.ong?.longitude
+        ),
+      }))
+      .filter((animal) => {
+        if (filters.especie && nameOf(animal.especie) !== filters.especie)
+          return false;
+        if (filters.sexo && animal.sexo !== filters.sexo) return false;
+        if (range) {
+          const years = getAgeInYears(animal.dataNascimento);
+          if (years === null || years < range[0] || years >= range[1])
+            return false;
+        }
+        if (
+          filters.distancia &&
+          (animal.distanceKm === null ||
+            animal.distanceKm > Number(filters.distancia))
+        )
+          return false;
+        return true;
+      })
+      .sort((a, b) => {
+        if (a.distanceKm === null) return b.distanceKm === null ? 0 : 1;
+        if (b.distanceKm === null) return -1;
+        return a.distanceKm - b.distanceKm;
+      });
+  }, [animals, filters, location]);
+
+  const title = location
+    ? "Conheça os animais perto de você"
+    : "Conheça os animais para adoção";
+
+  const header = (
+    <div className={styles.header}>
+      <div className={styles.titleGroup}>
+        <h2>{title}</h2>
+        {location && (
+          <p className={styles.sortNote}>
+            Os mais perto de você aparecem primeiro.
+          </p>
+        )}
+      </div>
+
+      <div className={styles.toolbar}>
+        <SpeciesFilter
+          species={species}
+          value={filters.especie}
+          onChange={(value) => setFilter("especie", value)}
+        />
+
+        <div className={styles.filters}>
+          <Filter
+            label="Idade"
+            value={filters.idade}
+            onChange={(value) => setFilter("idade", value)}
+            options={ageOptions}
+            placeholder="Idade"
+            allLabel="Todas as idades"
+          />
+
+          <Filter
+            label="Sexo"
+            value={filters.sexo}
+            onChange={(value) => setFilter("sexo", value)}
+            options={genderOptions}
+            placeholder="Sexo"
+            allLabel="Macho e fêmea"
+          />
+
+          {location && (
+            <Filter
+              label="Distância"
+              value={filters.distancia}
+              onChange={(value) => setFilter("distancia", value)}
+              options={distanceOptions}
+              placeholder="Distância"
+              allLabel="Qualquer distância"
+            />
+          )}
+        </div>
+      </div>
+    </div>
   );
-
-  const animalsWithDistance = animals.map((animal) => ({
-    ...animal,
-    distanceKm: getDistanceKm(
-      location,
-      animal.ong?.latitude,
-      animal.ong?.longitude
-    ),
-  }));
-
-  const filteredAnimals = animalsWithDistance.filter((animal) => {
-    if (filters.idade && animal.idade !== filters.idade.replace(" anos", ""))
-      return false;
-    if (filters.sexo && animal.sexo !== filters.sexo) return false;
-    if (
-      filters.distance &&
-      (animal.distanceKm === null ||
-        animal.distanceKm > Number(filters.distance))
-    )
-      return false;
-    if (
-      filters.especie &&
-      (speciesMap[animal.especie] || animal.especie.toLowerCase()) !==
-        filters.especie
-    )
-      return false;
-    return true;
-  });
 
   if (loading) {
     return (
       <div className={styles.container}>
-        <div className={styles.header}>
-          <h1>Conheça os animais perto de você</h1>
-
-          <div className={styles.filters}>
-            <Filter
-              value={filters.idade}
-              onChange={(value) => handleFilterChange("idade", value)}
-              options={ageOptions}
-              placeholder="Todas as idades"
-            />
-
-            <Filter
-              value={filters.sexo}
-              onChange={(value) => handleFilterChange("sexo", value)}
-              options={genderOptions}
-              placeholder="Todos os gêneros"
-            />
-
-            <Filter
-              value={filters.distance}
-              onChange={(value) => handleFilterChange("distance", value)}
-              options={distanceOptions}
-              placeholder="Todas as distâncias"
-            />
-
-            <Filter
-              value={filters.especie}
-              onChange={(value) => handleFilterChange("especie", value)}
-              options={speciesOptions}
-              placeholder="Todas as espécies"
-            />
-          </div>
-        </div>
+        {header}
+        <SlowLoadingNotice visible={isSlow} />
         <CloseAnimalsFeedSkeleton />
       </div>
     );
   }
 
+  if (loadError) {
+    return (
+      <div className={styles.container}>
+        {header}
+        <LoadError
+          title="Não conseguimos carregar os animais"
+          onRetry={() => loadAnimals(1, true)}
+        />
+      </div>
+    );
+  }
+
+  const isSearchingAll = hasActiveFilters && (hasMoreData || loadingMore);
+
   return (
     <div className={styles.container}>
-      <div className={styles.header}>
-        <h1>Conheça os animais perto de você</h1>
-
-        <div className={styles.filters}>
-          <Filter
-            value={filters.idade}
-            onChange={(value) => handleFilterChange("idade", value)}
-            options={ageOptions}
-            placeholder="Todas as idades"
-          />
-
-          <Filter
-            value={filters.sexo}
-            onChange={(value) => handleFilterChange("sexo", value)}
-            options={genderOptions}
-            placeholder="Todos os gêneros"
-          />
-
-          <Filter
-            value={filters.distance}
-            onChange={(value) => handleFilterChange("distance", value)}
-            options={distanceOptions}
-            placeholder="Todas as distâncias"
-          />
-
-          <Filter
-            value={filters.especie}
-            onChange={(value) => handleFilterChange("especie", value)}
-            options={speciesOptions}
-            placeholder="Todas as espécies"
-          />
-        </div>
-      </div>
+      {header}
 
       <div className={styles.resultsRow}>
-        <span className={styles.resultsCount}>
-          {filteredAnimals.length}{" "}
-          {filteredAnimals.length === 1
-            ? "animal encontrado"
-            : "animais encontrados"}
-          {hasActiveFilters && " com esses filtros"}
+        <span className={styles.resultsCount} role="status">
+          {isSearchingAll
+            ? "Buscando em todos os animais…"
+            : `${visibleAnimals.length} ${
+                visibleAnimals.length === 1
+                  ? "animal encontrado"
+                  : "animais encontrados"
+              }${hasActiveFilters ? " com esses filtros" : ""}`}
         </span>
         {hasActiveFilters && (
           <button className={styles.resetButton} onClick={resetFilters}>
-            <FaRotateLeft />
+            <FaRotateLeft aria-hidden="true" />
             Limpar filtros
           </button>
         )}
       </div>
 
-      {filteredAnimals.length === 0 ? (
+      {visibleAnimals.length === 0 && !isSearchingAll ? (
         <div className={styles.noResults}>
-          <FaPaw className={styles.noResultsIcon} />
+          <FaPaw className={styles.noResultsIcon} aria-hidden="true" />
           <h3>Nenhum animal encontrado</h3>
-          <p>Não foram encontrados animais com os filtros selecionados.</p>
-          <button className={styles.resetButton} onClick={resetFilters}>
-            <FaRotateLeft />
-            Limpar filtros
-          </button>
+          {hasActiveFilters ? (
+            <>
+              <p>Não foram encontrados animais com os filtros selecionados.</p>
+              <button className={styles.resetButton} onClick={resetFilters}>
+                <FaRotateLeft aria-hidden="true" />
+                Limpar filtros
+              </button>
+            </>
+          ) : (
+            <p>
+              Nenhuma ONG cadastrou animais para adoção ainda. Volte em breve!
+            </p>
+          )}
         </div>
       ) : (
         <div className={styles.feed}>
-          {filteredAnimals.map((animal) => (
+          {visibleAnimals.map((animal) => (
             <AnimalCard
               key={animal.uuid}
               id={animal.uuid}
@@ -325,18 +386,18 @@ const CloseAnimalsFeed = () => {
               image={animal.fotos?.[0]?.url || null}
               sexo={animal.sexo}
               idade={
-                animal.dataNascimento
-                  ? formatAge(animal.dataNascimento)
-                  : `0 anos`
+                animal.dataNascimento ? formatAge(animal.dataNascimento) : ""
               }
               raca={{
                 id: 0,
-                nome: animal.raca?.nome || "Sem raça definida",
+                nome: nameOf(animal.raca) || "Sem raça definida",
                 especieId: 0,
               }}
+              especie={nameOf(animal.especie)}
+              porte={formatPorte(animal.porte)}
               distancia={formatDistance(animal.distanceKm) ?? ""}
-              bairroOng={animal.ong?.bairro || "Não informado"}
-              cidadeOng={animal.ong?.cidade || "Não informado"}
+              bairroOng={animal.ong?.bairro || ""}
+              cidadeOng={animal.ong?.cidade || ""}
               isFavorite={animal.isLiked}
               onFavoriteClick={handleFavoriteClick}
               size="compact"
@@ -349,6 +410,19 @@ const CloseAnimalsFeed = () => {
               <AnimalCardSkeleton />
             </>
           )}
+        </div>
+      )}
+
+      {loadMoreError && (
+        <div className={styles.loadMoreError} role="alert">
+          <p>Não conseguimos carregar mais animais.</p>
+          <button
+            className={styles.resetButton}
+            onClick={() => loadAnimals(currentPage, false)}
+          >
+            <FaRotateLeft aria-hidden="true" />
+            Tentar novamente
+          </button>
         </div>
       )}
 

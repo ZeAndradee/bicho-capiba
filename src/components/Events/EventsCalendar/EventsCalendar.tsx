@@ -10,6 +10,7 @@ const chipLabels: Record<EventCategory, string> = {
   adocao: "Feira de adoção",
 };
 
+// Ilustração do hero: datas de exemplo, não a agenda real.
 const sampleEvents: Record<number, EventCategory> = {
   3: "vacinacao",
   6: "adocao",

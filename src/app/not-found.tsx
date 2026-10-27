@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import Button from "@/components/UI/Button/Button";
 import styles from "./not-found.module.css";
+
+export const metadata: Metadata = {
+  title: "Página não encontrada - Bicho Capiba",
+};
 
 export default function NotFound() {
   return (
@@ -21,19 +25,17 @@ export default function NotFound() {
           <h2 className={styles.subtitle}>Página não encontrada</h2>
           <p className={styles.description}>
             Ops! A página que você procura não existe. <br /> <br /> Esse
-            gatinho não pode ser encontrado, mas você ainda pode voltar para a
-            página inicial.
+            gatinho não pode ser encontrado, mas outros bichos estão esperando
+            por você.
           </p>
-          <Link href="/">
-            <Button
-              variant="primary"
-              color="orange"
-              size="large"
-              iconPosition="left"
-            >
+          <div className={styles.actions}>
+            <Button href="/adote" variant="primary" color="orange" size="large">
+              Ver animais para adoção
+            </Button>
+            <Button href="/" variant="outline" color="orange" size="large">
               Voltar ao Início
             </Button>
-          </Link>
+          </div>
         </div>
       </div>
     </div>

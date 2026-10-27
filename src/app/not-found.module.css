@@ -42,14 +42,14 @@
 
 .subtitle {
   font-family: var(--title-font);
-  font-size: 36px;
+  font-size: var(--text-2xl);
   font-weight: 600;
   color: var(--text-color);
   margin: 20px 0;
 }
 
 .description {
-  font-size: 18px;
+  font-size: var(--text-md);
   color: var(--text-color);
   line-height: 1.6;
   margin-bottom: 40px;
@@ -67,19 +67,29 @@
     text-align: center;
   }
 
+  .actions {
+    justify-content: center;
+  }
+
   .title {
     font-size: 80px;
   }
 
   .subtitle {
-    font-size: 28px;
+    font-size: var(--text-2xl);
   }
 
   .description {
-    font-size: 16px;
+    font-size: var(--text-base);
   }
 
   .imageContainer {
     order: -1;
   }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }

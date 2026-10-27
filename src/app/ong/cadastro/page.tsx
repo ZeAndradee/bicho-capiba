@@ -15,6 +15,7 @@ import {
 } from "react-icons/fa";
 import { handleApiError, ErrorState } from "@/utils/ErrorHandler";
 import { useAuth } from "@/contexts/AuthContext";
+import { useRedirectIfAuthenticated } from "@/hooks/useRedirectIfAuthenticated";
 import {
   validateOngSignupStep,
   OngSignupFormData,
@@ -35,8 +36,9 @@ const steps = [
 
 export default function OngSignupPage() {
   const [currentStep, setCurrentStep] = useState(1);
-  const { signupOng, isLoading } = useAuth();
+  const { signupOng, isSubmitting } = useAuth();
   const router = useRouter();
+  useRedirectIfAuthenticated();
   const [formData, setFormData] = useState<OngSignupFormData>({
     name: "",
     cnpj: "",
@@ -298,14 +300,16 @@ export default function OngSignupPage() {
           <input
             type="tel"
             id="telefone"
+            aria-invalid={Boolean(errors.telefone)}
+            aria-describedby={errors.telefone ? "telefone-error" : undefined}
             name="telefone"
             value={formData.telefone}
             onChange={handleInputChange}
-            placeholder="(11) 99999-9999"
+            placeholder="(81) 99999-9999"
             required
           />
           {errors.telefone && (
-            <span className={styles.error}>{errors.telefone}</span>
+            <span id="telefone-error" className={styles.error}>{errors.telefone}</span>
           )}
         </div>
       </div>
@@ -333,6 +337,8 @@ export default function OngSignupPage() {
         </div>
         <textarea
           id="descricao"
+          aria-invalid={Boolean(errors.descricao)}
+          aria-describedby={errors.descricao ? "descricao-error" : undefined}
           name="descricao"
           value={formData.descricao}
           onChange={handleInputChange}
@@ -343,7 +349,7 @@ export default function OngSignupPage() {
           maxLength={500}
         />
         {errors.descricao && (
-          <span className={styles.error}>{errors.descricao}</span>
+          <span id="descricao-error" className={styles.error}>{errors.descricao}</span>
         )}
       </div>
     </div>
@@ -468,6 +474,8 @@ export default function OngSignupPage() {
           <input
             type="text"
             id="responsavelTecnico"
+            aria-invalid={Boolean(errors.responsavelTecnico)}
+            aria-describedby={errors.responsavelTecnico ? "responsavelTecnico-error" : undefined}
             name="responsavelTecnico"
             value={formData.responsavelTecnico}
             onChange={handleInputChange}
@@ -475,7 +483,7 @@ export default function OngSignupPage() {
             required
           />
           {errors.responsavelTecnico && (
-            <span className={styles.error}>{errors.responsavelTecnico}</span>
+            <span id="responsavelTecnico-error" className={styles.error}>{errors.responsavelTecnico}</span>
           )}
         </div>
       </div>
@@ -486,6 +494,8 @@ export default function OngSignupPage() {
           <input
             type={showPassword ? "text" : "password"}
             id="password"
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={errors.password ? "password-error" : undefined}
             name="password"
             value={formData.password}
             onChange={handleInputChange}
@@ -496,12 +506,14 @@ export default function OngSignupPage() {
             type="button"
             className={styles.passwordToggle}
             onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+            aria-pressed={showPassword}
           >
             {showPassword ? <FaEyeSlash /> : <FaEye />}
           </button>
         </div>
         {errors.password && (
-          <span className={styles.error}>{errors.password}</span>
+          <span id="password-error" className={styles.error}>{errors.password}</span>
         )}
       </div>
 
@@ -511,6 +523,8 @@ export default function OngSignupPage() {
           <input
             type={showConfirmPassword ? "text" : "password"}
             id="confirmPassword"
+            aria-invalid={Boolean(errors.confirmPassword)}
+            aria-describedby={errors.confirmPassword ? "confirmPassword-error" : undefined}
             name="confirmPassword"
             value={formData.confirmPassword}
             onChange={handleInputChange}
@@ -521,12 +535,14 @@ export default function OngSignupPage() {
             type="button"
             className={styles.passwordToggle}
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+            aria-label={showConfirmPassword ? "Ocultar senha" : "Mostrar senha"}
+            aria-pressed={showConfirmPassword}
           >
             {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
           </button>
         </div>
         {errors.confirmPassword && (
-          <span className={styles.error}>{errors.confirmPassword}</span>
+          <span id="confirmPassword-error" className={styles.error}>{errors.confirmPassword}</span>
         )}
       </div>
 
@@ -541,17 +557,27 @@ export default function OngSignupPage() {
           />
           <span className={styles.checkboxText}>
             Eu concordo com os{" "}
-            <Link href="/termos" className={styles.link}>
+            <Link
+                  href="/legal/termos"
+                  className={styles.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
               Termos de Uso
             </Link>{" "}
             e{" "}
-            <Link href="/privacidade" className={styles.link}>
+            <Link
+                  href="/legal/privacidade"
+                  className={styles.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
               Política de Privacidade
             </Link>
           </span>
         </label>
         {errors.agreeToTerms && (
-          <span className={styles.error}>{errors.agreeToTerms}</span>
+          <span id="agreeToTerms-error" className={styles.error}>{errors.agreeToTerms}</span>
         )}
       </div>
     </div>
@@ -668,7 +694,7 @@ export default function OngSignupPage() {
               {currentStep > 1 && (
                 <Button
                   variant="outline"
-                  color="green"
+                  color="orange"
                   size="medium"
                   onClick={handlePrevious}
                   icon={<FaArrowLeft />}
@@ -683,7 +709,7 @@ export default function OngSignupPage() {
               {currentStep < steps.length ? (
                 <Button
                   variant="primary"
-                  color="green"
+                  color="orange"
                   size="medium"
                   onClick={handleNext}
                   icon={<FaArrowRight />}
@@ -695,12 +721,12 @@ export default function OngSignupPage() {
               ) : (
                 <Button
                   variant="primary"
-                  color="green"
+                  color="orange"
                   size="large"
-                  disabled={isLoading}
+                  disabled={isSubmitting}
                   onClick={handleSubmit}
                 >
-                  {isLoading ? "Cadastrando ONG..." : "Cadastrar ONG"}
+                  {isSubmitting ? "Cadastrando ONG..." : "Cadastrar ONG"}
                 </Button>
               )}
             </div>

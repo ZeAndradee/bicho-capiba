@@ -55,11 +55,11 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--accent);
   color: var(--background);
   font-family: var(--title-font);
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   font-weight: 700;
 }
 
@@ -75,7 +75,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--title-font);
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   color: var(--foreground);
 }
@@ -85,7 +85,7 @@
 }
 
 .stepDescription {
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   line-height: 1.6;
   color: var(--text-color);
 }

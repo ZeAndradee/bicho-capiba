@@ -30,13 +30,13 @@
 
 .contextText h2 {
   font-family: var(--title-font);
-  font-size: 28px;
+  font-size: var(--text-2xl);
   margin: 0 0 16px 0;
   color: var(--text-color);
 }
 
 .contextText p {
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 1.6;
   color: var(--text-color);
 }
@@ -54,7 +54,7 @@
   padding: 40px;
   width: 100%;
   max-width: 600px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .header {
@@ -64,14 +64,14 @@
 
 .header h1 {
   font-family: var(--title-font);
-  font-size: 32px;
+  font-size: var(--text-2xl);
   color: var(--text-color);
   margin: 0 0 8px 0;
 }
 
 .header p {
   color: var(--text-color);
-  font-size: 14px;
+  font-size: var(--text-sm);
   opacity: 0.7;
   margin: 0;
 }
@@ -100,10 +100,10 @@
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  font-size: 14px;
-  color: #666;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
   background: white;
-  border: 2px solid #e5e5e5;
+  border: 2px solid var(--border-color);
   transition: all 0.2s ease;
   z-index: 2;
 }
@@ -128,7 +128,7 @@
 .stepTitle {
   font-weight: 500;
   color: var(--text-color);
-  font-size: 13px;
+  font-size: var(--text-sm);
   white-space: nowrap;
 }
 
@@ -176,7 +176,7 @@
 .inputGroup label {
   font-weight: 500;
   color: var(--text-color);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .labelWithCounter {
@@ -186,33 +186,32 @@
 }
 
 .characterCounter {
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
 }
 
 .inputGroup input {
   padding: 16px;
-  border: 2px solid #e5e5e5;
-  border-radius: 8px;
-  font-size: 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
   font-family: var(--body-font);
   transition: border-color 0.2s ease;
 }
 
 .inputGroup input:focus {
-  outline: none;
   border-color: var(--green-capiba);
 }
 
 .inputGroup input::placeholder {
-  color: #999;
+  color: var(--placeholder-color);
 }
 
 .textarea {
   padding: 16px;
-  border: 2px solid #e5e5e5;
-  border-radius: 8px;
-  font-size: 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
   font-family: var(--body-font);
   transition: border-color 0.2s ease;
   resize: vertical;
@@ -220,12 +219,11 @@
 }
 
 .textarea:focus {
-  outline: none;
   border-color: var(--green-capiba);
 }
 
 .textarea::placeholder {
-  color: #999;
+  color: var(--placeholder-color);
 }
 
 .passwordInput {
@@ -276,7 +274,7 @@
 }
 
 .checkboxText {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--text-color);
   line-height: 1.5;
 }
@@ -291,7 +289,7 @@
 }
 
 .error {
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--orange-capiba);
   margin-top: 4px;
 }
@@ -299,10 +297,10 @@
 .apiError {
   background: rgba(255, 107, 107, 0.1);
   border: 1px solid rgba(255, 107, 107, 0.3);
-  color: #d32f2f;
+  color: var(--danger);
   padding: 12px 16px;
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
   margin-bottom: 16px;
 }
 
@@ -321,12 +319,12 @@
   margin-top: 32px;
   text-align: center;
   padding-top: 24px;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--border-color);
 }
 
 .footer p {
   color: var(--text-color);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .loginLink {
@@ -365,11 +363,11 @@
   }
 
   .contextText h2 {
-    font-size: 24px;
+    font-size: var(--text-xl);
   }
 
   .contextText p {
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
 }
 
@@ -387,7 +385,7 @@
   }
 
   .header h1 {
-    font-size: 28px;
+    font-size: var(--text-2xl);
   }
 
   .heroImage {
@@ -396,17 +394,17 @@
   }
 
   .contextText h2 {
-    font-size: 20px;
+    font-size: var(--text-lg);
   }
 
   .stepDot {
     width: 32px;
     height: 32px;
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
 
   .stepTitle {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
 
   .row {
@@ -446,7 +444,7 @@
   }
 
   .header h1 {
-    font-size: 24px;
+    font-size: var(--text-xl);
   }
 
   .heroImage {
@@ -455,7 +453,7 @@
   }
 
   .contextText h2 {
-    font-size: 18px;
+    font-size: var(--text-md);
   }
 
   .form {
@@ -469,11 +467,11 @@
   .stepDot {
     width: 28px;
     height: 28px;
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
 
   .stepTitle {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
 
   .stepLabel {

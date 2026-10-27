@@ -1,0 +1,68 @@
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 4rem 1.5rem;
+}
+
+.icon {
+  font-size: 3.5rem;
+  color: var(--orange-capiba);
+  opacity: 0.3;
+}
+
+.title {
+  font-family: var(--title-font);
+  font-size: var(--text-xl);
+  color: var(--text-color);
+  text-wrap: balance;
+}
+
+.message {
+  max-width: 42ch;
+  color: var(--text-color);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.retryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--orange-capiba);
+  color: #fff;
+  font-size: var(--text-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.retryButton:hover {
+  background-color: var(--orange-capiba-hover);
+}
+
+.retryButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.slowNotice {
+  min-height: 1.5em;
+  margin: 0 auto;
+  padding: 0 1rem;
+  max-width: var(--page-max-width);
+  text-align: center;
+  color: var(--text-color);
+  font-size: var(--text-base);
+}
+
+.slowNotice:empty {
+  min-height: 0;
+}

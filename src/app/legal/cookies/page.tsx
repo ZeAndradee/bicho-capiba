@@ -2,7 +2,7 @@ import Breadcrumb from "@/components/UI/Breadcrumb/Breadcrumb";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "Política de Cookies | Bicho Capiba",
+  title: "Política de Cookies - Bicho Capiba",
   description:
     "Política de Cookies da plataforma Bicho Capiba - Como utilizamos cookies e tecnologias similares",
 };

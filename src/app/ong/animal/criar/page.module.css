@@ -21,8 +21,8 @@
   margin-bottom: 3rem;
   padding: 1.5rem;
   background: var(--background);
-  border-radius: 16px;
-  border: 1px solid #f0f0f0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
   overflow-x: auto;
   gap: 0;
   -webkit-overflow-scrolling: touch;
@@ -58,15 +58,15 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 2px solid #e5e5e5;
-  background: #f5f5f5;
+  border: 2px solid var(--border-color);
+  background: var(--background-secondary);
   color: var(--text-color);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   position: relative;
   z-index: 2;
@@ -81,8 +81,8 @@
 
 .stepButton:disabled {
   cursor: not-allowed;
-  background: #f5f5f5 !important;
-  border-color: #e5e5e5 !important;
+  background: var(--background-secondary) !important;
+  border-color: var(--border-color) !important;
   color: #ccc !important;
   pointer-events: none;
 }
@@ -97,12 +97,12 @@
   border-color: var(--orange-capiba) !important;
   background: var(--orange-capiba) !important;
   color: white !important;
-  box-shadow: 0 0 0 4px rgba(221, 67, 25, 0.15);
+  box-shadow: 0 0 0 4px rgba(204, 61, 20, 0.15);
 }
 
 .stepDisabled {
-  background: #f5f5f5;
-  border-color: #e5e5e5;
+  background: var(--background-secondary);
+  border-color: var(--border-color);
   color: #ccc;
   cursor: not-allowed;
   pointer-events: none;
@@ -113,7 +113,7 @@
 }
 
 .stepTitle {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--foreground);
   display: block;
@@ -121,7 +121,7 @@
 }
 
 .stepDescription {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-color);
   display: block;
   line-height: 1.3;
@@ -156,9 +156,9 @@
 
 .stepContent {
   background: var(--background);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   padding: 2rem;
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--border-color);
   flex: 1;
 }
 
@@ -171,8 +171,8 @@
 
 .previewContainer {
   background: var(--background);
-  border-radius: 16px;
-  border: 1px solid #f0f0f0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
   overflow: hidden;
 }
 
@@ -181,7 +181,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 1.5rem;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--border-color);
   background: var(--background-secondary);
 }
 
@@ -191,7 +191,7 @@
 }
 
 .previewTitle {
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--text-color);
   margin: 0;
@@ -203,7 +203,7 @@
 }
 
 .previewDescription {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
   margin-bottom: 1rem;
   text-align: center;
@@ -226,7 +226,7 @@
   gap: 0.75rem;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 2px solid var(--border-color);
 }
 
 .cardIcon {
@@ -235,7 +235,7 @@
 }
 
 .cardTitle {
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   color: var(--text-color);
   margin: 0;
@@ -261,7 +261,7 @@
 }
 
 .label {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--foreground);
 }
@@ -269,9 +269,9 @@
 .input,
 .textarea {
   padding: 0.75rem 1rem;
-  border: 2px solid #e5e5e5;
-  border-radius: 8px;
-  font-size: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
   color: var(--foreground);
   background: var(--background);
   transition: all 0.2s ease;
@@ -284,28 +284,27 @@
 
 .input:focus,
 .textarea:focus {
-  outline: none;
   border-color: var(--orange-capiba);
-  box-shadow: 0 0 0 3px rgba(221, 67, 25, 0.1);
+  box-shadow: 0 0 0 3px rgba(204, 61, 20, 0.1);
 }
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #999;
+  color: var(--placeholder-color);
 }
 
 .inputWithError {
-  border-color: #ef4444;
+  border-color: var(--danger);
 }
 
 .inputWithError:focus {
-  border-color: #ef4444;
+  border-color: var(--danger);
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
 .inputError {
-  font-size: 0.85rem;
-  color: #ef4444;
+  font-size: var(--text-sm);
+  color: var(--danger);
   font-weight: 500;
 }
 
@@ -326,15 +325,15 @@
 }
 
 .dropdownWithError {
-  border-color: #ef4444 !important;
+  border-color: var(--danger) !important;
 }
 
 .dropdownWithError .trigger {
-  border-color: #ef4444 !important;
+  border-color: var(--danger) !important;
 }
 
 .dropdownWithError .trigger:focus {
-  border-color: #ef4444 !important;
+  border-color: var(--danger) !important;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
 }
 
@@ -350,7 +349,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -360,7 +359,7 @@
 }
 
 .vacinaText {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--foreground);
   font-weight: 500;
 }
@@ -386,7 +385,7 @@
 }
 
 .radioText {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--foreground);
   font-weight: 500;
 }
@@ -403,7 +402,7 @@
   align-items: center;
   gap: 0.5rem;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--foreground);
 }
 
@@ -429,9 +428,9 @@
   position: relative;
   width: 120px;
   height: 120px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 2px solid #e5e5e5;
+  border: 2px solid var(--border-color);
 }
 
 .previewImage {
@@ -458,7 +457,7 @@
 }
 
 .removeImageButton:hover {
-  background: #ef4444;
+  background: var(--danger);
 }
 
 .addImageButton {
@@ -469,13 +468,13 @@
   gap: 0.5rem;
   width: 120px;
   height: 120px;
-  border: 2px dashed #ccc;
-  border-radius: 8px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
   background: var(--background);
   color: var(--text-color);
   cursor: pointer;
   transition: all 0.2s ease;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -489,7 +488,7 @@
 }
 
 .imageHelp {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
   margin-top: 0.5rem;
 }
@@ -514,7 +513,7 @@
 }
 
 .reviewTitle {
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--text-color);
   margin-bottom: 1rem;
@@ -532,9 +531,9 @@
 
 .reviewSummary {
   background: var(--background-secondary);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 1.5rem;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border-color);
 }
 
 .summaryItem {
@@ -542,8 +541,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem 0;
-  border-bottom: 1px solid #e5e5e5;
-  font-size: 0.95rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: var(--text-base);
   flex-wrap: wrap;
   gap: 1rem;
 }
@@ -562,7 +561,7 @@
 }
 
 .footer {
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--border-color);
   padding-top: 2rem;
   margin-top: 3rem;
 }
@@ -581,9 +580,9 @@
   padding: 0.75rem 1.5rem;
   background: transparent;
   color: var(--text-color);
-  border: 2px solid #e5e5e5;
-  border-radius: 8px;
-  font-size: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -608,8 +607,8 @@
   background: var(--orange-capiba);
   color: white;
   border: none;
-  border-radius: 8px;
-  font-size: 1rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -617,7 +616,7 @@
 }
 
 .nextButton:hover:not(:disabled) {
-  background: #c23a17;
+  background: var(--orange-capiba-hover);
   transform: translateY(-1px);
 }
 
@@ -635,8 +634,8 @@
   background: var(--green-capiba);
   color: white;
   border: none;
-  border-radius: 8px;
-  font-size: 1rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -728,11 +727,11 @@
   }
 
   .stepTitle {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
   }
 
   .stepDescription {
-    font-size: 0.7rem;
+    font-size: var(--text-xs);
   }
 }
 
@@ -776,7 +775,7 @@
     justify-content: flex-start;
     gap: 1rem;
     padding: 0.75rem;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     transition: background-color 0.2s ease;
   }
 
@@ -798,7 +797,7 @@
   }
 
   .cardTitle {
-    font-size: 1.25rem;
+    font-size: var(--text-lg);
   }
 
   .inputRow {
@@ -875,7 +874,7 @@
   }
 
   .previewDescription {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
   }
 }
 
@@ -894,16 +893,16 @@
   }
 
   .stepTitle {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
   }
 
   .stepDescription {
-    font-size: 0.7rem;
+    font-size: var(--text-xs);
   }
 
   .stepContent {
     padding: 1rem;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
   }
 
   .cardHeader {
@@ -912,7 +911,7 @@
   }
 
   .cardTitle {
-    font-size: 1.1rem;
+    font-size: var(--text-md);
   }
 
   .cardContent {
@@ -922,11 +921,11 @@
   .input,
   .textarea {
     padding: 0.65rem 0.85rem;
-    font-size: 0.95rem;
+    font-size: var(--text-base);
   }
 
   .label {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
   }
 
   .imagePreview,
@@ -936,11 +935,11 @@
   }
 
   .addImageButton {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
   }
 
   .imageHelp {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
   }
 
   .reviewSummary {
@@ -949,14 +948,14 @@
 
   .summaryItem {
     padding: 0.75rem 0;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
   }
 
   .prevButton,
   .nextButton,
   .saveButton {
     padding: 0.65rem 1.25rem;
-    font-size: 0.95rem;
+    font-size: var(--text-base);
   }
 
   .previewHeader {
@@ -964,7 +963,7 @@
   }
 
   .previewTitle {
-    font-size: 1.1rem;
+    font-size: var(--text-md);
   }
 
   .previewContent {
@@ -991,7 +990,7 @@
 }
 
 .ageOption label {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
   cursor: pointer;
   margin: 0;
@@ -1010,9 +1009,9 @@
 
 .unitSelect {
   padding: 0.75rem;
-  border: 2px solid #e5e5e5;
-  border-radius: 8px;
-  font-size: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
   color: var(--foreground);
   background: var(--background);
   cursor: pointer;
@@ -1022,7 +1021,6 @@
 }
 
 .unitSelect:focus {
-  outline: none;
   border-color: var(--orange-capiba);
 }
 
@@ -1030,7 +1028,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
   font-weight: 500;
   margin-top: 0.5rem;

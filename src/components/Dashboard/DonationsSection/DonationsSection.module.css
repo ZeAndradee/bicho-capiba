@@ -1,6 +1,6 @@
 .section {
   background: var(--background);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 2rem;
 }
 
@@ -13,129 +13,33 @@
 
 .title {
   font-family: var(--title-font);
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   color: var(--text-color);
   margin: 0;
 }
 
 .badge {
   background: var(--yellow-capiba);
-  color: white;
+  color: var(--on-yellow);
   padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.8rem;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
   font-weight: 500;
   text-transform: uppercase;
 }
 
-.content {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 2rem;
-}
-
-.statsCard {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  border-right: 2px solid var(--border-color);
-}
-
-.statItem {
+.comingSoon {
   display: flex;
   align-items: center;
   gap: 1rem;
+  max-width: 60ch;
+  color: var(--text-color);
+  line-height: 1.5;
 }
 
-.statIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  background: rgba(63, 125, 88, 0.1);
+.comingSoonIcon {
+  flex-shrink: 0;
   color: var(--green-capiba);
-}
-
-.statInfo {
-  display: flex;
-  flex-direction: column;
-}
-
-.statValue {
-  font-family: var(--title-font);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--text-color);
-}
-
-.statLabel {
-  color: #666;
-  font-size: 0.85rem;
-}
-
-.donationsCard {
-  border-radius: 12px;
-}
-
-.donationsTitle {
-  font-family: var(--title-font);
-  font-size: 1.1rem;
-  color: var(--text-color);
-  margin-bottom: 1rem;
-}
-
-.donationsList {
-  display: flex;
-  flex-direction: column;
-}
-
-.donationItem {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 1rem;
-  padding-bottom: 1rem;
-  background: var(--background);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.donationInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.donorName {
-  font-weight: 500;
-  color: var(--text-color);
-}
-
-.donationTarget {
-  color: #666;
-  font-size: 0.85rem;
-}
-
-.donationDetails {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.25rem;
-}
-
-.donationAmount {
-  font-family: var(--title-font);
-  font-weight: 600;
-  color: var(--green-capiba);
-}
-
-.donationDate {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: #666;
-  font-size: 0.8rem;
 }
 
 @media (max-width: 768px) {
@@ -143,34 +47,9 @@
     padding: 1.5rem;
   }
 
-  .content {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
   .header {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
-  }
-
-  .statsCard {
-    padding: 1.25rem;
-    gap: 1.25rem;
-  }
-
-  .donationsCard {
-    padding: 1.25rem;
-  }
-
-  .donationItem {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-
-  .donationDetails {
-    align-self: flex-end;
-    align-items: flex-end;
   }
 }

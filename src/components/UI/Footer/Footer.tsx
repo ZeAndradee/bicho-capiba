@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FaInstagram, FaTiktok, FaGithub } from "react-icons/fa";
 import styles from "./Footer.module.css";
 
@@ -22,6 +23,7 @@ export default function Footer() {
               <a
                 href="https://instagram.com/bichocapiba"
                 target="_blank"
+                aria-label="Instagram do Bicho Capiba"
                 rel="noopener noreferrer"
                 className={styles.socialIcon}
               >
@@ -31,6 +33,7 @@ export default function Footer() {
               <a
                 href="https://tiktok.com/@bichocapiba"
                 target="_blank"
+                aria-label="TikTok do Bicho Capiba"
                 rel="noopener noreferrer"
                 className={styles.socialIcon}
               >
@@ -40,6 +43,7 @@ export default function Footer() {
               <a
                 href="https://github.com/Samuel-Duque/bicho-capiba"
                 target="_blank"
+                aria-label="Código do Bicho Capiba no GitHub"
                 rel="noopener noreferrer"
                 className={styles.socialIcon}
               >
@@ -53,43 +57,22 @@ export default function Footer() {
               <h3>Adoção</h3>
               <ul>
                 <li>
-                  <a href="/adocao">Encontrar um Pet</a>
+                  <Link href="/adote">Encontrar um Pet</Link>
                 </li>
                 <li>
-                  <a href="/como-adotar">Como Adotar</a>
-                </li>
-                <li>
-                  <a href="/requisitos">Requisitos</a>
+                  <Link href="/eventos">Eventos e Castramóvel</Link>
                 </li>
               </ul>
             </div>
 
             <div className={styles.linkColumn}>
-              <h3>Doação</h3>
+              <h3>Para ONGs</h3>
               <ul>
                 <li>
-                  <a href="/doacao">Fazer Doação</a>
+                  <Link href="/ong/sobre">Conheça a plataforma</Link>
                 </li>
                 <li>
-                  <a href="/campanhas">Campanhas</a>
-                </li>
-                <li>
-                  <a href="/voluntariado">Voluntariado</a>
-                </li>
-              </ul>
-            </div>
-
-            <div className={styles.linkColumn}>
-              <h3>Sobre</h3>
-              <ul>
-                <li>
-                  <a href="/sobre">Nossa História</a>
-                </li>
-                <li>
-                  <a href="/contato">Contato</a>
-                </li>
-                <li>
-                  <a href="/transparencia">Transparência</a>
+                  <Link href="/ong/cadastro">Cadastrar minha ONG</Link>
                 </li>
               </ul>
             </div>
@@ -98,13 +81,13 @@ export default function Footer() {
               <h3>Legal</h3>
               <ul>
                 <li>
-                  <a href="/privacidade">Política de Privacidade</a>
+                  <Link href="/legal/privacidade">Política de Privacidade</Link>
                 </li>
                 <li>
-                  <a href="/termos">Termos de Uso</a>
+                  <Link href="/legal/termos">Termos de Uso</Link>
                 </li>
                 <li>
-                  <a href="/cookies">Política de Cookies</a>
+                  <Link href="/legal/cookies">Política de Cookies</Link>
                 </li>
               </ul>
             </div>

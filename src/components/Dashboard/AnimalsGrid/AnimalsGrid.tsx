@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Edit, Trash2, RefreshCw, Eye } from "lucide-react";
+import { Trash2, RefreshCw, Eye } from "lucide-react";
 import Link from "next/link";
 import ImageWithFallback from "@/components/UI/Images/ImageWithFallback";
-import { OngAnimal } from "@/services/Ong/Ong";
+import { deleteAnimal, OngAnimal } from "@/services/Ong/Ong";
 import styles from "./AnimalsGrid.module.css";
 
 interface AnimalsGridProps {
@@ -17,6 +17,25 @@ export default function AnimalsGrid({
   onRefresh,
 }: AnimalsGridProps) {
   const [filter, setFilter] = useState<string>("todos");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const handleDelete = async (animal: OngAnimal) => {
+    if (!confirm(`Tem certeza que deseja remover ${animal.nome}?`)) return;
+    setDeletingId(animal.uuid);
+    setDeleteError(null);
+    try {
+      await deleteAnimal(animal.uuid);
+      onRefresh();
+    } catch (error) {
+      console.error("Error deleting animal:", error);
+      setDeleteError(
+        `Não foi possível remover ${animal.nome}. Tente novamente.`
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   const filteredAnimals = animals.filter((animal) => {
     if (filter === "todos") return true;
@@ -47,6 +66,11 @@ export default function AnimalsGrid({
 
   return (
     <div className={styles.container}>
+      {deleteError && (
+        <p className={styles.deleteError} role="alert">
+          {deleteError}
+        </p>
+      )}
       <div className={styles.header}>
         <div className={styles.filters}>
           <button
@@ -136,28 +160,16 @@ export default function AnimalsGrid({
                       href={`/adote/${animal.uuid}`}
                       className={styles.viewButton}
                       title="Ver perfil público"
+                      aria-label={`Ver perfil público de ${animal.nome}`}
                     >
                       <Eye size={16} />
                     </Link>
-                    <Link
-                      href={`/ong/dashboard/animal/${animal.uuid}/editar`}
-                      className={styles.editButton}
-                      title="Editar animal"
-                    >
-                      <Edit size={16} />
-                    </Link>
                     <button
                       className={styles.deleteButton}
-                      title="Remover animal"
-                      onClick={() => {
-                        if (
-                          confirm(
-                            `Tem certeza que deseja remover ${animal.nome}?`
-                          )
-                        ) {
-                          console.log("Delete animal:", animal.uuid);
-                        }
-                      }}
+                      title={`Remover ${animal.nome}`}
+                      aria-label={`Remover ${animal.nome}`}
+                      disabled={deletingId === animal.uuid}
+                      onClick={() => handleDelete(animal)}
                     >
                       <Trash2 size={16} />
                     </button>

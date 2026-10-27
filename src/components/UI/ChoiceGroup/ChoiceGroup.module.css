@@ -16,7 +16,7 @@
   background: var(--background);
   color: var(--text-color);
   font-family: var(--body-font);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 500;
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease,
@@ -61,7 +61,7 @@
 }
 
 .toggle .option {
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .cards {
@@ -74,7 +74,7 @@
   gap: 0.4rem;
   min-height: 96px;
   padding: 1rem 0.5rem;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
 }
 
 .cards .icon {
@@ -103,6 +103,6 @@
   }
 
   .option {
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
   }
 }

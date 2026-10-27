@@ -14,7 +14,7 @@
 
 .section {
   background: var(--background);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 2rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
@@ -28,7 +28,7 @@
 
 .sectionTitle {
   font-family: var(--title-font);
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   color: var(--text-color);
   margin: 0;
 }
@@ -40,17 +40,17 @@
   background: var(--orange-capiba);
   color: white;
   padding: 0.75rem 1.25rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   transition: all 0.2s ease;
 }
 
 .addAnimalButton:hover {
-  background: #c23a17;
+  background: var(--orange-capiba-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(221, 67, 25, 0.25);
+  box-shadow: 0 4px 12px rgba(204, 61, 20, 0.25);
 }
 
 .loading {
@@ -58,7 +58,7 @@
   justify-content: center;
   align-items: center;
   min-height: 50vh;
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   color: var(--text-color);
 }
 
@@ -78,19 +78,15 @@
 .filterButton {
   padding: 0.5rem 1rem;
   border: 1px solid var(--border-color);
-  outline: none;
   background: white;
   color: var(--text-muted);
-  border-radius: 8px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.filterButton:focus {
-  outline: none;
-}
 
 .filterButton:hover {
   border-color: var(--orange-capiba);
@@ -125,7 +121,7 @@
 
 .emptyState p {
   margin-bottom: 1rem;
-  font-size: 1.1rem;
+  font-size: var(--text-md);
 }
 
 .addButton {
@@ -135,16 +131,16 @@
   background: var(--orange-capiba);
   color: white;
   padding: 0.75rem 1.25rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   font-weight: 500;
   transition: all 0.2s ease;
 }
 
 .addButton:hover {
-  background: #c23a17;
+  background: var(--orange-capiba-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(221, 67, 25, 0.25);
+  box-shadow: 0 4px 12px rgba(204, 61, 20, 0.25);
 }
 
 .animalsGrid {
@@ -183,7 +179,7 @@
   }
 
   .sectionTitle {
-    font-size: 1.25rem;
+    font-size: var(--text-lg);
   }
 
   .addAnimalButton {
@@ -218,6 +214,6 @@
 
   .section {
     padding: 1rem;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
   }
 }

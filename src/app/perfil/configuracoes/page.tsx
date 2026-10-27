@@ -269,7 +269,7 @@ export default function UserSettings() {
                           onChange={(e) =>
                             handleInputChange("telefone", e.target.value)
                           }
-                          placeholder="(11) 99999-9999"
+                          placeholder="(81) 99999-9999"
                           maxLength={15}
                         />
                       </div>

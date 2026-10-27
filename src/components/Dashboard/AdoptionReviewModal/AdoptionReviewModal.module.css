@@ -11,7 +11,7 @@
 
 .modal {
   background: var(--background);
-  border-radius: 1rem;
+  border-radius: var(--radius-lg);
   width: 100%;
   max-width: 720px;
   max-height: 90vh;
@@ -53,7 +53,7 @@
   position: relative;
   width: 56px;
   height: 56px;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   overflow: hidden;
   flex-shrink: 0;
   background: var(--background-secondary);
@@ -65,14 +65,14 @@
 
 .title {
   font-family: var(--title-font);
-  font-size: 1.4rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   color: var(--text-color);
   line-height: 1.3;
 }
 
 .subtitle {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
   opacity: 0.75;
 }
@@ -80,11 +80,11 @@
 .closeButton {
   background: none;
   border: none;
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   color: var(--text-color);
   cursor: pointer;
   padding: 0.5rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   display: flex;
   transition: background-color 0.2s ease;
 }
@@ -111,9 +111,9 @@
 
 .statusBadge {
   padding: 0.35rem 0.9rem;
-  border-radius: 1.5rem;
+  border-radius: var(--radius-lg);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   border: 2px solid currentColor;
 }
 
@@ -133,7 +133,7 @@
   background: var(--background-secondary);
   border: 1px solid var(--border-color);
   border-left: 4px solid var(--orange-capiba);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   padding: 1rem;
   color: var(--text-color);
   line-height: 1.5;
@@ -142,7 +142,7 @@
 .section {
   background: var(--background-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -151,7 +151,7 @@
 
 .sectionTitle {
   font-family: var(--title-font);
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--text-color);
 }
@@ -167,7 +167,7 @@
   align-items: center;
   gap: 0.5rem;
   color: var(--text-color);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   word-break: break-word;
 }
 
@@ -187,21 +187,21 @@ a.contactItem:hover {
 }
 
 .infoItem dt {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
   opacity: 0.75;
   margin-bottom: 0.15rem;
 }
 
 .infoItem dd {
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 500;
   color: var(--foreground);
   word-break: break-word;
 }
 
 .emptyInfo {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
   opacity: 0.75;
 }
@@ -238,9 +238,9 @@ a.contactItem:hover {
 .textarea {
   width: 100%;
   border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   padding: 0.75rem;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   color: var(--foreground);
   resize: vertical;
 }
@@ -252,7 +252,7 @@ a.contactItem:hover {
 
 .fieldError {
   color: var(--orange-capiba);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .approveButton,
@@ -264,9 +264,9 @@ a.contactItem:hover {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   cursor: pointer;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
@@ -345,7 +345,7 @@ a.contactItem:hover {
   }
 
   .title {
-    font-size: 1.15rem;
+    font-size: var(--text-md);
   }
 
   .infoList {

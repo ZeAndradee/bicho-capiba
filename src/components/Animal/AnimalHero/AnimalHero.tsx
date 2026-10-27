@@ -145,6 +145,7 @@ export default function AnimalHero({ animal }: AnimalHeroProps) {
               }`}
               onClick={() => setCurrentImageIndex(index)}
               aria-label={`Ir para imagem ${index + 1}`}
+              aria-current={index === currentImageIndex ? "true" : undefined}
             />
           ))}
         </div>

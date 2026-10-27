@@ -206,3 +206,13 @@ export const getAgeInYears = (birthDate: string | Date): number => {
 
   return years;
 };
+
+const porteLabels: Record<string, string> = {
+  pequeno: "Pequeno",
+  medio: "Médio",
+  médio: "Médio",
+  grande: "Grande",
+};
+
+export const formatPorte = (porte?: string | null): string =>
+  porte ? porteLabels[porte.toLowerCase()] ?? porte : "";

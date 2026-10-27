@@ -3,7 +3,7 @@
   width: 100%;
   margin: 2rem 0;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
 }
 
 .carousel {
@@ -25,7 +25,7 @@
   position: relative;
   width: min(480px, 60vw);
   aspect-ratio: 4/2.5;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   z-index: 2;
 }
@@ -42,7 +42,7 @@
   position: relative;
   width: min(290px, 40vw);
   aspect-ratio: 4/3;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -81,7 +81,7 @@
   transition: all 0.3s ease;
   z-index: 3;
   color: var(--text-color);
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
 }
 
 .navButton:hover {
@@ -113,6 +113,17 @@
   transition: all 0.3s ease;
 }
 
+/* Área de toque maior que o ponto visível. */
+.dot {
+  position: relative;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: -18px -4px;
+}
+
 .dot:hover {
   background: var(--text-color);
   opacity: 0.7;
@@ -120,14 +131,14 @@
 
 .activeDot {
   width: 24px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--yellow-capiba);
 }
 
 @media (max-width: 768px) {
   .hero {
     margin: 1rem 0;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
   }
 
   .mainImageContainer {
@@ -152,7 +163,7 @@
   .navButton {
     width: 40px;
     height: 40px;
-    font-size: 1rem;
+    font-size: var(--text-base);
   }
 
   .prevButton {
@@ -175,7 +186,7 @@
 
   .activeDot {
     width: 18px;
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
   }
 }
 
@@ -198,7 +209,7 @@
   .navButton {
     width: 40px;
     height: 40px;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   }
 
@@ -214,6 +225,6 @@
 
   .activeDot {
     width: 20px;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
   }
 }
