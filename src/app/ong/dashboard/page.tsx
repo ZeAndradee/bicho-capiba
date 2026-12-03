@@ -13,6 +13,8 @@ import DonationsSection from "@/components/Dashboard/DonationsSection/DonationsS
 import AdoptionRequests from "@/components/Dashboard/AdoptionRequests/AdoptionRequests";
 import { AdoptionCounts } from "@/services/Adoption/Adoption";
 import { RefreshCw } from "lucide-react";
+import { LoadError } from "@/components/UI/LoadState/LoadState";
+import { formatAge, formatPorte } from "@/utils/formatters";
 import styles from "./page.module.css";
 
 export default function Dashboard() {
@@ -20,17 +22,18 @@ export default function Dashboard() {
   const router = useRouter();
   const [animals, setAnimals] = useState<OngAnimal[]>([]);
   const [isLoadingAnimals, setIsLoadingAnimals] = useState(true);
+  const [animalsError, setAnimalsError] = useState(false);
   const [filter, setFilter] = useState<string>("todos");
   const [stats, setStats] = useState({
     totalAnimals: 0,
     adoptedAnimals: 0,
-    totalDonations: 0,
     activeAdoptions: 0,
   });
 
   const loadAnimals = useCallback(async () => {
     try {
       setIsLoadingAnimals(true);
+      setAnimalsError(false);
       const data = await fetchOngAnimals();
       const animals = data.result || [];
       setAnimals(animals);
@@ -41,6 +44,7 @@ export default function Dashboard() {
       }));
     } catch (error) {
       console.error("Error loading animals:", error);
+      setAnimalsError(true);
     } finally {
       setIsLoadingAnimals(false);
     }
@@ -66,11 +70,6 @@ export default function Dashboard() {
     if (filter === "todos") return true;
     return animal.statusAnimal.toLowerCase() === filter.toLowerCase();
   });
-
-  const calculateAge = (dataNascimento: string) => {
-    const age = new Date().getFullYear() - new Date(dataNascimento).getFullYear();
-    return `${age} anos`;
-  };
 
   if (isLoading) {
     return <div className={styles.loading}>Carregando...</div>;
@@ -139,17 +138,31 @@ export default function Dashboard() {
               </button>
             </div>
 
-            {isLoadingAnimals ? (
+            {animalsError ? (
+              <LoadError
+                title="Não conseguimos carregar seus animais"
+                onRetry={loadAnimals}
+              />
+            ) : isLoadingAnimals ? (
               <div className={styles.loading}>
                 <RefreshCw className={styles.spinner} size={24} />
                 Carregando animais...
               </div>
             ) : filteredAnimals.length === 0 ? (
               <div className={styles.emptyState}>
-                <p>Nenhum animal encontrado nesta categoria.</p>
-                <Link href="/ong/animal/criar" className={styles.addButton}>
-                  Adicionar primeiro animal
-                </Link>
+                {animals.length === 0 ? (
+                  <>
+                    <p>
+                      Sua ONG ainda não cadastrou nenhum animal. Cadastre o
+                      primeiro para ele aparecer para quem quer adotar.
+                    </p>
+                    <Link href="/ong/animal/criar" className={styles.addButton}>
+                      Cadastrar primeiro animal
+                    </Link>
+                  </>
+                ) : (
+                  <p>Nenhum animal nesta categoria.</p>
+                )}
               </div>
             ) : (
               <div className={styles.animalsGrid}>
@@ -160,10 +173,11 @@ export default function Dashboard() {
                     nome={animal.nome}
                     image={animal.fotos?.[0]?.url || null}
                     sexo={animal.sexo}
-                    idade={calculateAge(animal.dataNascimento)}
-                    raca={{ id: 1, nome: animal.porte, especieId: 1 }}
-                    distancia="0 km"
-                    bairroOng={user?.nome || ""}
+                    idade={formatAge(animal.dataNascimento)}
+                    raca={{ id: 1, nome: "", especieId: 1 }}
+                    porte={formatPorte(animal.porte)}
+                    distancia=""
+                    bairroOng=""
                     cidadeOng=""
                     isFavorite={animal.isLiked}
                     isPreview={true}

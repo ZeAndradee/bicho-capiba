@@ -5,11 +5,11 @@
   margin-left: 10px;
   padding: 10px 16px;
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--background);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   color: var(--text-color);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   animation: popOut 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
   transition: translate 0.2s ease;

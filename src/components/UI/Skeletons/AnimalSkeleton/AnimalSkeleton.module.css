@@ -8,7 +8,7 @@
   width: 100%;
   margin: 2rem 0 4rem 0;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
 }
 
 .carousel {
@@ -30,7 +30,7 @@
   position: relative;
   width: min(480px, 60vw);
   aspect-ratio: 4/2.5;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: linear-gradient(
     90deg,
     var(--skeleton-base) 25%,
@@ -54,7 +54,7 @@
   position: relative;
   width: min(290px, 40vw);
   aspect-ratio: 4/3;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: linear-gradient(
     90deg,
     var(--skeleton-base) 25%,
@@ -113,7 +113,7 @@
     var(--skeleton-base) 63%
   );
   background-size: 400% 100%;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .stats {
@@ -131,7 +131,7 @@
     var(--skeleton-base) 63%
   );
   background-size: 400% 100%;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   animation: skeleton 1.5s ease-in-out infinite;
 }
 
@@ -145,7 +145,7 @@
     var(--skeleton-base) 63%
   );
   background-size: 400% 100%;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   animation: skeleton 1.5s ease-in-out infinite;
 }
 
@@ -167,7 +167,7 @@
     var(--skeleton-base) 63%
   );
   background-size: 400% 100%;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 .historySection {
@@ -205,7 +205,7 @@
     var(--skeleton-base) 63%
   );
   background-size: 400% 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   animation: skeleton 1.5s ease-in-out infinite;
 }
 
@@ -213,7 +213,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .ongImageSkeleton {
@@ -296,7 +296,7 @@
 @media (max-width: 768px) {
   .hero {
     margin: 1rem 0;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
   }
 
   .mainImageSkeleton {

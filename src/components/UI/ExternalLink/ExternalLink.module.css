@@ -19,7 +19,7 @@
   width: 100%;
   max-width: 400px;
   padding: 2rem 1.75rem 1.5rem;
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   background: var(--background);
   text-align: center;
   animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -89,7 +89,7 @@
 
 .title {
   font-family: var(--title-font);
-  font-size: 1.45rem;
+  font-size: var(--text-xl);
   font-weight: 700;
   line-height: 1.2;
   color: var(--foreground);
@@ -99,7 +99,7 @@
 .description {
   margin-top: 0.5rem;
   color: var(--text-color);
-  font-size: 0.92rem;
+  font-size: var(--text-base);
   line-height: 1.5;
   text-wrap: balance;
 }
@@ -114,7 +114,7 @@
   border-radius: 999px;
   background: var(--background-secondary);
   color: var(--text-color);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -141,8 +141,8 @@
   justify-content: center;
   gap: 6px;
   padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 0.92rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
   font-weight: 600;
   cursor: pointer;
   transition:

@@ -2,7 +2,7 @@ import Breadcrumb from "@/components/UI/Breadcrumb/Breadcrumb";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "Termos de Uso | Bicho Capiba",
+  title: "Termos de Uso - Bicho Capiba",
   description:
     "Termos de Uso da plataforma Bicho Capiba - Direitos e responsabilidades de usuários e ONGs",
 };

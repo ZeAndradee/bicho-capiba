@@ -2,7 +2,7 @@ import Breadcrumb from "@/components/UI/Breadcrumb/Breadcrumb";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "Política de Privacidade | Bicho Capiba",
+  title: "Política de Privacidade - Bicho Capiba",
   description:
     "Política de privacidade da plataforma Bicho Capiba - Como coletamos, usamos e protegemos seus dados pessoais",
 };

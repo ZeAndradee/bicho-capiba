@@ -66,7 +66,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 22px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--orange-capiba);
   color: white;
   font-weight: 600;
@@ -86,7 +86,7 @@
 }
 
 .source {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
   opacity: 0.8;
 }
@@ -126,9 +126,9 @@
   gap: 10px;
   padding: 18px 20px;
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   font-family: var(--title-font);
-  font-size: 1.3rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--foreground);
   transition: border-color 0.2s ease;
@@ -150,10 +150,10 @@
 
 .cityState {
   font-family: var(--body-font);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--background-secondary);
   color: var(--text-color);
 }

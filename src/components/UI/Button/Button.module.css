@@ -4,7 +4,7 @@
   justify-content: center;
   gap: 8px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: all 0.2s ease;
   font-family: var(--body-font);
@@ -23,17 +23,17 @@
 
 .small {
   padding: 8px 16px;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .medium {
   padding: 12px 24px;
-  font-size: 16px;
+  font-size: var(--text-base);
 }
 
 .large {
   padding: 16px 32px;
-  font-size: 18px;
+  font-size: var(--text-md);
 }
 
 .primary {
@@ -52,22 +52,31 @@
 
 .yellow.primary {
   background-color: var(--yellow-capiba);
-  color: white;
+  color: var(--on-yellow);
 }
 
 .yellow.secondary {
-  color: var(--yellow-capiba);
+  color: var(--yellow-capiba-text);
   border-color: var(--yellow-capiba);
 }
 
 .yellow.outline {
-  color: var(--yellow-capiba);
+  color: var(--yellow-capiba-text);
   border-color: var(--yellow-capiba);
 }
 
 .orange.primary {
   background-color: var(--orange-capiba);
   color: white;
+}
+
+.orange.primary:hover:not(:disabled) {
+  background-color: var(--orange-capiba-hover);
+}
+
+.orange.secondary:hover:not(:disabled),
+.orange.outline:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--orange-capiba) 8%, white);
 }
 
 .orange.secondary {

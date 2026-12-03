@@ -4,7 +4,7 @@
   gap: 0.75rem;
   padding: 1rem;
   border: 2px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: var(--background);
 }
 
@@ -21,13 +21,13 @@
 
 .summary strong {
   font-family: var(--title-font);
-  font-size: 1.15rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--foreground);
 }
 
 .summary span {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
 }
 
@@ -51,7 +51,7 @@
 .range:focus-visible {
   outline: 3px solid var(--yellow-capiba);
   outline-offset: 4px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .range::-webkit-slider-runnable-track {
@@ -124,7 +124,7 @@
   background: none;
   color: var(--text-color);
   font-family: var(--body-font);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1.2;
   text-align: center;
   cursor: pointer;

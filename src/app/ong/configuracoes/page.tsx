@@ -357,6 +357,7 @@ export default function DashboardSettings() {
                   editable={true}
                   disabled={isSaving}
                   onClick={handleImageClick}
+                  ariaLabel="Alterar foto da ONG"
                 />
                 <input
                   ref={fileInputRef}
@@ -514,7 +515,7 @@ export default function DashboardSettings() {
                     onChange={(e) =>
                       handleInputChange("telefone", e.target.value)
                     }
-                    placeholder="(11) 99999-9999"
+                    placeholder="(81) 99999-9999"
                     maxLength={15}
                   />
                   {fieldErrors.telefone && (

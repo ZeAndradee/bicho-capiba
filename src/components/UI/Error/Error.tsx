@@ -13,8 +13,11 @@ export default function Error({ error, className }: ErrorProps) {
   if (!error) return null;
 
   return (
-    <div className={`${styles.errorContainer} ${className || ""}`}>
-      <FaExclamationTriangle className={styles.errorIcon} />
+    <div
+      className={`${styles.errorContainer} ${className || ""}`}
+      role="alert"
+    >
+      <FaExclamationTriangle className={styles.errorIcon} aria-hidden="true" />
       <span className={styles.errorMessage}>{error.message}</span>
     </div>
   );

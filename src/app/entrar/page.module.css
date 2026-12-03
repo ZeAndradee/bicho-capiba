@@ -9,7 +9,7 @@
 
 .loginCard {
   background: white;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   padding: 10px;
   width: 100%;
   max-width: 480px;
@@ -22,16 +22,17 @@
 
 .header h1 {
   font-family: var(--title-font);
-  font-size: 28px;
+  font-size: var(--text-2xl);
   color: var(--text-color);
   margin: 24px 0;
 }
 
 .header p {
   color: var(--text-color);
-  font-size: 16px;
+  font-size: var(--text-base);
   opacity: 0.8;
   text-align: start;
+  text-wrap: pretty;
 }
 
 .form {
@@ -41,12 +42,12 @@
 }
 
 .error {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #dc2626;
+  background-color: var(--danger-surface);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
   padding: 12px 16px;
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
   margin-bottom: 8px;
 }
 
@@ -59,25 +60,24 @@
 .inputGroup label {
   font-weight: 500;
   color: var(--text-color);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .inputGroup input {
   padding: 16px;
-  border: 2px solid #e5e5e5;
-  border-radius: 8px;
-  font-size: 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
   font-family: var(--body-font);
   transition: border-color 0.2s ease;
 }
 
 .inputGroup input:focus {
-  outline: none;
   border-color: var(--green-capiba);
 }
 
 .inputGroup input::placeholder {
-  color: #999;
+  color: var(--placeholder-color);
 }
 
 .passwordInput {
@@ -105,35 +105,23 @@
   color: var(--text-color);
   opacity: 0.6;
   transition: opacity 0.2s ease;
-  font-size: 18px;
+  font-size: var(--text-md);
 }
 
 .passwordToggle:hover {
   opacity: 1;
 }
 
-.forgotPassword {
-  text-align: right;
-  color: var(--green-capiba);
-  font-size: 14px;
-  text-decoration: underline;
-  margin-top: -8px;
-}
-
-.forgotPassword:hover {
-  color: var(--text-color);
-}
-
 .footer {
   margin-top: 32px;
   text-align: center;
   padding-top: 24px;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--border-color);
 }
 
 .footer p {
   color: var(--text-color);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .signupLink {
@@ -153,10 +141,10 @@
   }
 
   .header h1 {
-    font-size: 24px;
+    font-size: var(--text-xl);
   }
 
   .header p {
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
 }

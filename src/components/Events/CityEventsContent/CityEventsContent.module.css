@@ -33,7 +33,7 @@
 .skeletonHeader {
   width: 260px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--skeleton-base);
 }
 

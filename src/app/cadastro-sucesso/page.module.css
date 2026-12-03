@@ -18,7 +18,7 @@
   max-width: 650px;
   text-align: center;
   padding: 40px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 .successImage {
   display: flex;
@@ -41,14 +41,14 @@
 
 .subtitle {
   font-family: var(--title-font);
-  font-size: 32px;
+  font-size: var(--text-2xl);
   font-weight: 600;
   color: var(--text-color);
   margin: 20px 0;
 }
 
 .description {
-  font-size: 18px;
+  font-size: var(--text-md);
   color: var(--text-color);
   line-height: 1.6;
   margin-bottom: 40px;
@@ -70,10 +70,10 @@
   }
 
   .subtitle {
-    font-size: 24px;
+    font-size: var(--text-xl);
   }
 
   .description {
-    font-size: 16px;
+    font-size: var(--text-base);
   }
 }

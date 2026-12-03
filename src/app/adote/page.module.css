@@ -52,7 +52,7 @@
   font-size: clamp(1rem, 2vw, 1.4rem);
   line-height: 1.6;
   font-weight: 500;
-  color: #e9e9e9;
+  color: #fff;
 }
 
 .heroImage {
@@ -100,15 +100,6 @@
   top: -10%;
 }
 
-.filtersSection {
-  padding: 4rem 1rem 1rem 1rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  max-width: var(--page-max-width);
-  margin: 0 auto;
-  width: 100%;
-}
 
 .feedSection {
   display: flex;
@@ -119,10 +110,6 @@
   margin: 0 auto;
 }
 
-.feedSection h1 {
-  font-size: 2rem;
-  color: var(--text-color);
-}
 
 @media (max-width: 1200px) {
   .heroContent {
@@ -188,16 +175,14 @@
     margin-bottom: 16px;
   }
 
+  /* No celular os animais precisam aparecer logo na primeira tela. */
   .heroImage {
-    width: clamp(240px, 70vw, 320px);
+    display: none;
   }
 
-  .filtersSection {
-    padding: 3rem 0.5rem 1rem 0.5rem;
-  }
 
   .feedSection {
-    padding: 3rem 0.5rem;
+    padding: 1.5rem 0.5rem 3rem;
   }
 }
 
@@ -206,24 +191,15 @@
     padding: 2rem 0.75rem 0;
   }
 
-  .heroImage {
-    width: min(280px, 80vw);
-  }
 
   .heroBlurLeft,
   .heroBlurRight {
     display: none;
   }
 
-  .filtersSection {
-    padding: 2rem 0.5rem 1rem 0.5rem;
-  }
 
   .feedSection {
     padding: 2rem 0.5rem;
   }
 
-  .feedSection h1 {
-    font-size: 1.5rem;
-  }
 }

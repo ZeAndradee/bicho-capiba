@@ -22,7 +22,7 @@ export default function EventsEmptyState({
   return (
     <div className={`${styles.empty} ${compact ? styles.compact : ""}`}>
       <span className={styles.ticketHole} aria-hidden />
-      <p className={styles.kicker}>{kicker}</p>
+      {kicker && <p className={styles.kicker}>{kicker}</p>}
       <h3 className={styles.title}>
         {title ?? `Ainda não temos eventos em ${cityName}`}
       </h3>

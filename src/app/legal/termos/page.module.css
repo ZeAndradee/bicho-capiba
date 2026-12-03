@@ -11,7 +11,7 @@
   padding: 48px;
   width: 100%;
   max-width: 900px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
@@ -27,13 +27,13 @@
 
 .header h1 {
   font-family: var(--title-font);
-  font-size: 36px;
+  font-size: var(--text-2xl);
   color: var(--text-color);
   margin-bottom: 12px;
 }
 
 .date {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--text-color);
   opacity: 0.7;
   font-style: italic;
@@ -45,7 +45,7 @@
 
 .section h2 {
   font-family: var(--title-font);
-  font-size: 24px;
+  font-size: var(--text-xl);
   color: var(--green-capiba);
   margin-bottom: 16px;
   margin-top: 8px;
@@ -53,7 +53,7 @@
 
 .section h3 {
   font-family: var(--title-font);
-  font-size: 18px;
+  font-size: var(--text-md);
   color: var(--green-capiba);
   margin-bottom: 12px;
   margin-top: 20px;
@@ -61,7 +61,7 @@
 }
 
 .section p {
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 1.8;
   color: var(--text-color);
   margin-bottom: 16px;
@@ -74,7 +74,7 @@
 }
 
 .section li {
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 1.8;
   color: var(--text-color);
   margin-bottom: 12px;
@@ -98,13 +98,13 @@
 .contactInfo {
   background-color: var(--background-secondary);
   padding: 20px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   margin: 20px 0;
 }
 
 .contactInfo p {
   margin-bottom: 8px;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .contactInfo p:last-child {
@@ -123,24 +123,24 @@
   }
 
   .header h1 {
-    font-size: 28px;
+    font-size: var(--text-2xl);
   }
 
   .date {
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 
   .section h2 {
-    font-size: 20px;
+    font-size: var(--text-lg);
   }
 
   .section h3 {
-    font-size: 16px;
+    font-size: var(--text-base);
   }
 
   .section p,
   .section li {
-    font-size: 15px;
+    font-size: var(--text-base);
     line-height: 1.7;
   }
 
@@ -153,7 +153,7 @@
   }
 
   .contactInfo p {
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
 }
 
@@ -164,7 +164,7 @@
   }
 
   .header h1 {
-    font-size: 24px;
+    font-size: var(--text-xl);
   }
 
   .section {
@@ -172,16 +172,16 @@
   }
 
   .section h2 {
-    font-size: 18px;
+    font-size: var(--text-md);
   }
 
   .section h3 {
-    font-size: 15px;
+    font-size: var(--text-base);
   }
 
   .section p,
   .section li {
-    font-size: 14px;
+    font-size: var(--text-sm);
     line-height: 1.6;
   }
 }

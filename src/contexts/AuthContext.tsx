@@ -12,7 +12,12 @@ interface UserSignupInput {
 
 interface AuthContextType {
   user: AuthUser | null;
+  /** Checagem inicial da sessão ou alguma ação de auth em andamento. */
   isLoading: boolean;
+  /** Só a checagem inicial da sessão (/me). */
+  isCheckingSession: boolean;
+  /** Login, cadastro ou logout em andamento. */
+  isSubmitting: boolean;
   isAuthenticated: boolean;
   isOng: boolean;
   login: (data: LoginData) => Promise<void>;
@@ -30,7 +35,8 @@ interface AuthProviderProps {
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isCheckingSession, setIsCheckingSession] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const isOng = !!user?.cnpj;
 
@@ -41,7 +47,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     } catch {
       setUser(null);
     } finally {
-      setIsLoading(false);
+      setIsCheckingSession(false);
     }
   };
 
@@ -50,18 +56,18 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   }, []);
 
   const handleLogin = async (data: LoginData) => {
-    setIsLoading(true);
+    setIsSubmitting(true);
     try {
       await login(data);
       const userData = await me();
       setUser(userData);
     } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
     }
   };
 
   const handleSignup = async (data: UserSignupInput): Promise<AuthUser> => {
-    setIsLoading(true);
+    setIsSubmitting(true);
     try {
       const signupData: SignupData = {
         fullName: `${data.firstName} ${data.lastName}`,
@@ -72,28 +78,28 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       setUser(response.user);
       return response.user;
     } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
     }
   };
 
   const handleSignupOng = async (data: OngSignupData): Promise<AuthUser> => {
-    setIsLoading(true);
+    setIsSubmitting(true);
     try {
       const response = await signupOng(data);
       setUser(response.user);
       return response.user;
     } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
     }
   };
 
   const handleLogout = async () => {
-    setIsLoading(true);
+    setIsSubmitting(true);
     try {
       await logout();
       setUser(null);
     } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
     }
   };
 
@@ -101,7 +107,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     <AuthContext.Provider
       value={{
         user,
-        isLoading,
+        isLoading: isCheckingSession || isSubmitting,
+        isCheckingSession,
+        isSubmitting,
         isAuthenticated: !!user,
         isOng,
         login: handleLogin,

@@ -1,10 +1,9 @@
-import { Heart, PawPrint, DollarSign, Clock } from "lucide-react";
+import { Heart, PawPrint, Clock } from "lucide-react";
 import styles from "./DashboardStats.module.css";
 
 interface Stats {
   totalAnimals: number;
   adoptedAnimals: number;
-  totalDonations: number;
   activeAdoptions: number;
 }
 
@@ -31,12 +30,6 @@ export default function DashboardStats({ stats }: DashboardStatsProps) {
       value: stats.activeAdoptions,
       icon: Clock,
       color: "yellow",
-    },
-    {
-      title: "Total em Doações",
-      value: `R$ ${stats.totalDonations.toLocaleString()}`,
-      icon: DollarSign,
-      color: "green",
     },
   ];
 

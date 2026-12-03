@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
-import FilterCarousel from "@/components/Adote/Filters/FilterCarousel";
 import styles from "./page.module.css";
 import CloseAnimalsFeed from "@/components/Adote/CloseAnimalsFeed/CloseAnimalsFeed";
+import CloseAnimalsFeedSkeleton from "@/components/UI/Skeletons/CloseAnimalsFeedSkeleton";
+
+export const metadata: Metadata = {
+  title: "Animais para adoção - Bicho Capiba",
+  description:
+    "Cães, gatos e outros bichos resgatados por ONGs esperando por uma família. Filtre por espécie, idade e distância.",
+};
 
 export default function Adotar() {
   return (
@@ -22,9 +30,8 @@ export default function Adotar() {
               Adote um Companheiro <br /> para a Vida
             </h1>
             <p className={styles.heroSubtitle}>
-              Transforme uma vida e ganhe um amigo para sempre. São milhares de
-              pets esperando por um lar cheio de amor, carinho e a chance de
-              serem felizes.
+              Cada bicho aqui foi resgatado por uma ONG e espera por um lar
+              cheio de amor, carinho e a chance de ser feliz.
             </p>
           </div>
           <Image
@@ -47,12 +54,10 @@ export default function Adotar() {
         </div>
       </section>
 
-      <section className={styles.filtersSection}>
-        <FilterCarousel />
-      </section>
-
       <section className={styles.feedSection}>
-        <CloseAnimalsFeed />
+        <Suspense fallback={<CloseAnimalsFeedSkeleton />}>
+          <CloseAnimalsFeed />
+        </Suspense>
       </section>
     </div>
   );

@@ -103,7 +103,7 @@
 
 .mobileNavLink {
   font-family: var(--body-font);
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   color: var(--text-color);
   text-decoration: none;
   padding: 1rem 0;
@@ -132,7 +132,7 @@
   background-color: var(--green-capiba);
   color: white !important;
   padding: 1rem 1.5rem !important;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   text-align: center;
   font-weight: 600;
   border-bottom: none !important;
@@ -146,12 +146,10 @@
   color: white !important;
 }
 
-.mobileRightNavLink:first-child {
-  background-color: var(--yellow-capiba);
-}
-
+.mobileRightNavLink:first-child,
 .mobileRightNavLink:first-child:hover {
   background-color: var(--yellow-capiba);
+  color: var(--on-yellow) !important;
 }
 
 .overlay {
@@ -168,7 +166,7 @@
 .navLink {
   position: relative;
   font-family: var(--body-font);
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--text-color);
   transition: color 0.3s ease;
   text-decoration: none;
@@ -187,12 +185,13 @@
   position: relative;
   display: flex;
   align-items: center;
-  border: 1px solid #e8e8e8;
+  border: 1px solid var(--border-color);
   border-radius: 50%;
 }
 
 .userImageButton {
   cursor: pointer;
+  border-radius: 50%;
 }
 
 .dropdownMenu {
@@ -201,7 +200,7 @@
   right: 0;
   min-width: 240px;
   background: var(--background);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   z-index: 1000;
   overflow: hidden;
@@ -228,7 +227,7 @@
   display: block;
   font-family: var(--body-font);
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--foreground);
   margin-bottom: 4px;
 }
@@ -236,7 +235,7 @@
 .userEmail {
   display: block;
   font-family: var(--body-font);
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--text-color);
   opacity: 0.7;
   margin-bottom: 4px;
@@ -255,7 +254,7 @@
   width: 100%;
   padding: 12px 16px;
   font-family: var(--body-font);
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--text-color);
   text-decoration: none;
   transition: background-color 0.2s ease;
@@ -276,7 +275,7 @@
   background: none;
   border: none;
   font-family: var(--body-font);
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--orange-capiba);
   text-align: left;
   cursor: pointer;
@@ -298,12 +297,6 @@
   gap: 12px;
   padding: 1rem 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.mobileUserInfo:hover {
-  background-color: var(--background-secondary);
 }
 
 .mobileUserImage {
@@ -319,13 +312,13 @@
 .mobileUserName {
   font-family: var(--body-font);
   font-weight: 600;
-  font-size: 16px;
+  font-size: var(--text-base);
   color: var(--foreground);
 }
 
 .mobileUserEmail {
   font-family: var(--body-font);
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--text-color);
   opacity: 0.7;
   margin-bottom: 4px;
@@ -386,7 +379,7 @@
   }
 
   .navLink {
-    font-size: 0.95rem;
+    font-size: var(--text-base);
   }
 }
 
@@ -455,20 +448,20 @@
   }
 
   .userName {
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 
   .userEmail {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
 
   .dropdownItem {
     padding: 10px 12px;
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 
   .dropdownLogout {
     padding: 10px 12px;
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 }

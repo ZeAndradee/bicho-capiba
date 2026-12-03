@@ -17,6 +17,9 @@ interface UserImageProps {
   onClick?: () => void;
   editable?: boolean;
   disabled?: boolean;
+  ariaLabel?: string;
+  ariaExpanded?: boolean;
+  ariaControls?: string;
 }
 
 const sizeMap = {
@@ -38,6 +41,9 @@ export default function UserImage({
   onClick,
   editable = false,
   disabled = false,
+  ariaLabel,
+  ariaExpanded,
+  ariaControls,
 }: UserImageProps) {
   const [imageError, setImageError] = useState(false);
   const imageSize = sizeMap[size];
@@ -80,21 +86,39 @@ export default function UserImage({
     .filter(Boolean)
     .join(" ");
 
+  // Clicável vira <button> para funcionar com teclado e leitor de tela.
+  const renderContainer = (children: React.ReactNode) =>
+    onClick ? (
+      <button
+        type="button"
+        className={`${containerClasses} ${styles.button}`}
+        onClick={onClick}
+        disabled={disabled}
+        aria-label={ariaLabel ?? alt}
+        aria-expanded={ariaExpanded}
+        aria-controls={ariaControls}
+      >
+        {children}
+      </button>
+    ) : (
+      <div className={containerClasses}>{children}</div>
+    );
+
   if (!src || imageError || !isValidUrl(src)) {
-    return (
-      <div className={containerClasses} onClick={onClick}>
+    return renderContainer(
+      <>
         <span className={styles.fallbackText}>{getFallbackInitials()}</span>
         {editable && (
-          <div className={styles.cameraOverlay}>
+          <span className={styles.cameraOverlay} aria-hidden="true">
             <FiCamera className={styles.cameraIcon} />
-          </div>
+          </span>
         )}
-      </div>
+      </>
     );
   }
 
-  return (
-    <div className={containerClasses} onClick={onClick}>
+  return renderContainer(
+    <>
       <Image
         src={src}
         alt={alt}
@@ -105,10 +129,10 @@ export default function UserImage({
         priority={false}
       />
       {editable && (
-        <div className={styles.cameraOverlay}>
+        <span className={styles.cameraOverlay} aria-hidden="true">
           <FiCamera className={styles.cameraIcon} />
-        </div>
+        </span>
       )}
-    </div>
+    </>
   );
 }

@@ -7,6 +7,7 @@ import Button from "@/components/UI/Button/Button";
 import Error from "@/components/UI/Error/Error";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { useAuth } from "@/contexts/AuthContext";
+import { useRedirectIfAuthenticated } from "@/hooks/useRedirectIfAuthenticated";
 import { handleApiError, ErrorState } from "@/utils/ErrorHandler";
 import { formatUrlParam } from "@/utils/formatters";
 import styles from "./page.module.css";
@@ -18,10 +19,11 @@ function LoginForm() {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<ErrorState | null>(null);
-  const { login, isLoading } = useAuth();
+  const { login, isSubmitting } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect");
+  useRedirectIfAuthenticated(redirectTo);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -92,24 +94,22 @@ function LoginForm() {
                 type="button"
                 className={styles.passwordToggle}
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                aria-pressed={showPassword}
               >
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
           </div>
 
-          <Link href="/esqueci-senha" className={styles.forgotPassword}>
-            Esqueci minha senha
-          </Link>
-
           <Button
             variant="primary"
-            color="green"
+            color="orange"
             size="large"
-            disabled={isLoading}
+            disabled={isSubmitting}
             onClick={handleSubmit}
           >
-            {isLoading ? "Entrando..." : "Entrar"}
+            {isSubmitting ? "Entrando..." : "Entrar"}
           </Button>
         </form>
 

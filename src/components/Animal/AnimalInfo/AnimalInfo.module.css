@@ -25,7 +25,7 @@
 }
 
 .title {
-  font-size: 2rem;
+  font-size: var(--text-2xl);
   font-weight: 600;
   color: var(--text-color);
   line-height: 1.2;
@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   color: var(--text-color);
 }
 
@@ -50,8 +50,42 @@
   color: var(--orange-capiba);
 }
 
+.factsTitle {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  column-gap: 2rem;
+  max-width: 44rem;
+}
+
+.fact {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.factLabel {
+  font-size: var(--text-sm);
+  color: var(--text-color);
+  margin-bottom: 0.25rem;
+}
+
+.factValue {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+
+
 .historyTitle {
-  font-size: 1.8rem;
+  font-size: var(--text-2xl);
   font-weight: 600;
   color: var(--text-color);
   margin-top: 1rem;
@@ -64,13 +98,15 @@
 }
 
 .historyText {
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.6;
   color: var(--text-color);
 }
 
 .paragraph {
+  max-width: 70ch;
   margin-bottom: 1rem;
+  text-wrap: pretty;
 }
 
 .paragraph:last-child {
@@ -81,7 +117,7 @@
   background: none;
   border: none;
   color: var(--orange-capiba);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   text-align: left;
@@ -91,7 +127,7 @@
 }
 
 .showMoreButton:hover {
-  color: #c23813;
+  color: var(--orange-capiba-hover);
 }
 
 .adoptButton {
@@ -99,16 +135,16 @@
   color: white;
   border: none;
   padding: 1rem 2rem;
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   font-weight: 600;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 0.3s ease;
   font-family: var(--title-font);
 }
 
 .adoptButton:hover {
-  background: #c23813;
+  background: var(--orange-capiba-hover);
 }
 
 .adoptNotice {
@@ -116,11 +152,12 @@
   border: 1px solid var(--border-color);
   color: var(--green-capiba);
   padding: 1rem 2rem;
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   font-weight: 600;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   text-align: center;
   font-family: var(--title-font);
+  text-wrap: balance;
 }
 
 .adoptButtonMobile {
@@ -132,12 +169,12 @@
 }
 
 .mapContainer {
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
 .map {
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
 }
 
 .ongInfo {
@@ -169,14 +206,14 @@
 }
 
 .ongName {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--foreground);
   margin-bottom: 0.25rem;
 }
 
 .ongAddress {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--text-color);
   line-height: 1.4;
 }
@@ -187,7 +224,7 @@
   border: none;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 10px;
   display: flex;
   align-items: center;
@@ -217,14 +254,24 @@
     display: none;
   }
 
+
+  .factsTitle {
+    font-size: var(--text-xl);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
   .adoptButtonMobile {
     display: block;
     padding: 1.25rem 1.5rem;
-    font-size: 1.1rem;
+    font-size: var(--text-md);
   }
 
   .title {
-    font-size: 2rem;
+    font-size: var(--text-2xl);
   }
 
   .stats {
@@ -233,7 +280,7 @@
   }
 
   .statItem {
-    font-size: 0.95rem;
+    font-size: var(--text-base);
     align-items: flex-start;
   }
 
@@ -249,17 +296,17 @@
   }
 
   .ongName {
-    font-size: 1.1rem;
+    font-size: var(--text-md);
   }
 
   .ongAddress {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
   }
 
   .phoneButton {
-    width: 35px;
-    height: 35px;
-    padding: 8px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
   }
 }
 
@@ -269,7 +316,7 @@
   }
 
   .statItem {
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
   }
 
   .statIcon {
@@ -283,11 +330,11 @@
   }
 
   .ongName {
-    font-size: 1rem;
+    font-size: var(--text-base);
   }
 
   .ongAddress {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     line-height: 1.3;
   }
 

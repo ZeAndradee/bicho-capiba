@@ -17,11 +17,9 @@ import {
 import styles from "./Header.module.css";
 
 const navigationItems = [
-  { label: "Inicio", href: "/" },
+  { label: "Início", href: "/" },
   { label: "Adote", href: "/adote" },
   { label: "Eventos", href: "/eventos" },
-  { label: "Faça uma doação", href: "/doacao" },
-  { label: "Meu Pet dos Sonhos", href: "/pet-sonhos" },
 ];
 
 const rightNavigationItems = [
@@ -33,16 +31,15 @@ export default function Header() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
-  const [isMobileUserDropdownOpen, setIsMobileUserDropdownOpen] =
-    useState(false);
-  const { user, logout, isLoading, isOng } = useAuth();
+  const { user, logout, isLoading, isCheckingSession, isOng } = useAuth();
   const userDropdownRef = useRef<HTMLDivElement>(null);
+  const userMenuId = "user-menu";
   const headerRef = useRef<HTMLElement>(null);
 
   const isAuthPage =
     pathname === "/entrar" ||
     pathname === "/cadastro" ||
-    pathname === "/cadastro-ong" ||
+    pathname === "/ong/cadastro" ||
     pathname === "/cadastro-sucesso";
 
   const eventCitySlug = pathname.match(/^\/eventos\/([^/]+)$/)?.[1];
@@ -58,7 +55,6 @@ export default function Header() {
     try {
       await logout();
       setIsUserDropdownOpen(false);
-      setIsMobileUserDropdownOpen(false);
     } catch (error) {
       console.error("Logout error:", error);
     }
@@ -66,10 +62,6 @@ export default function Header() {
 
   const toggleUserDropdown = () => {
     setIsUserDropdownOpen(!isUserDropdownOpen);
-  };
-
-  const toggleMobileUserDropdown = () => {
-    setIsMobileUserDropdownOpen(!isMobileUserDropdownOpen);
   };
 
   useEffect(() => {
@@ -82,9 +74,17 @@ export default function Header() {
       }
     };
 
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !userDropdownRef.current) return;
+      setIsUserDropdownOpen(false);
+      userDropdownRef.current.querySelector<HTMLElement>("button")?.focus();
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
 
@@ -110,6 +110,11 @@ export default function Header() {
       }
 
       return items;
+    }
+
+    // Enquanto a sessão não resolve, não mostra "Entrar" para quem já está logado.
+    if (isCheckingSession) {
+      return rightNavigationItems.filter((item) => item.href !== "/entrar");
     }
 
     return rightNavigationItems;
@@ -172,9 +177,12 @@ export default function Header() {
               fallbackText={displayName}
               onClick={toggleUserDropdown}
               className={styles.userImageButton}
+              ariaLabel={`Menu da conta de ${displayName}`}
+              ariaExpanded={isUserDropdownOpen}
+              ariaControls={userMenuId}
             />
             {isUserDropdownOpen && (
-              <div className={styles.dropdownMenu}>
+              <div className={styles.dropdownMenu} id={userMenuId}>
                 <div className={styles.dropdownHeader}>
                   <span className={styles.userName}>{displayName}</span>
                   <span className={styles.userEmail}>{user.email}</span>
@@ -226,7 +234,8 @@ export default function Header() {
       <button
         className={styles.hamburger}
         onClick={toggleMenu}
-        aria-label="Toggle menu"
+        aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+        aria-expanded={isMenuOpen}
       >
         <span
           className={`${styles.hamburgerLine} ${isMenuOpen ? styles.open : ""}`}
@@ -247,13 +256,10 @@ export default function Header() {
         <nav className={styles.mobileNav}>
           {user && (
             <div className={styles.mobileUserSection}>
-              <div
-                className={styles.mobileUserInfo}
-                onClick={toggleMobileUserDropdown}
-              >
+              <div className={styles.mobileUserInfo}>
                 <UserImage
                   src=""
-                  alt={displayName}
+                  alt=""
                   size="lg"
                   fallbackText={displayName}
                   className={styles.mobileUserImage}
@@ -263,58 +269,39 @@ export default function Header() {
                   <span className={styles.mobileUserEmail}>{user.email}</span>
                 </div>
               </div>
-              {isMobileUserDropdownOpen && (
-                <div className={styles.mobileUserDropdown}>
-                  {isOng && (
-                    <Link
-                      href="/ong/dashboard"
-                      className={`${styles.mobileNavLink} ${styles.mobileUserLink}`}
-                      onClick={() => {
-                        setIsMenuOpen(false);
-                        setIsMobileUserDropdownOpen(false);
-                      }}
-                    >
-                      <BarChart3 size={16} />
-                      <span>Dashboard</span>
-                    </Link>
+              <div className={styles.mobileUserDropdown}>
+                <Link
+                  href={isOng ? "/ong/dashboard" : "/perfil"}
+                  className={`${styles.mobileNavLink} ${styles.mobileUserLink}`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {isOng ? (
+                    <BarChart3 size={16} aria-hidden="true" />
+                  ) : (
+                    <User size={16} aria-hidden="true" />
                   )}
-                  {!isOng && (
-                    <Link
-                      href="/perfil"
-                      className={`${styles.mobileNavLink} ${styles.mobileUserLink}`}
-                      onClick={() => {
-                        setIsMenuOpen(false);
-                        setIsMobileUserDropdownOpen(false);
-                      }}
-                    >
-                      <User size={16} />
-                      <span>Perfil</span>
-                    </Link>
-                  )}
-                  <Link
-                    href={isOng ? "/ong/configuracoes" : "/perfil/configuracoes"}
-                    className={`${styles.mobileNavLink} ${styles.mobileUserLink}`}
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                      setIsMobileUserDropdownOpen(false);
-                    }}
-                  >
-                    <Settings size={16} />
-                    <span>Configurações</span>
-                  </Link>
-                  <button
-                    onClick={() => {
-                      handleLogout();
-                      setIsMenuOpen(false);
-                    }}
-                    className={`${styles.mobileNavLink} ${styles.mobileLogout}`}
-                    disabled={isLoading}
-                  >
-                    <LogOut size={16} />
-                    <span>Sair</span>
-                  </button>
-                </div>
-              )}
+                  <span>{isOng ? "Dashboard" : "Perfil"}</span>
+                </Link>
+                <Link
+                  href={isOng ? "/ong/configuracoes" : "/perfil/configuracoes"}
+                  className={`${styles.mobileNavLink} ${styles.mobileUserLink}`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <Settings size={16} aria-hidden="true" />
+                  <span>Configurações</span>
+                </Link>
+                <button
+                  onClick={() => {
+                    handleLogout();
+                    setIsMenuOpen(false);
+                  }}
+                  className={`${styles.mobileNavLink} ${styles.mobileLogout}`}
+                  disabled={isLoading}
+                >
+                  <LogOut size={16} aria-hidden="true" />
+                  <span>Sair</span>
+                </button>
+              </div>
             </div>
           )}
           {!isAuthPage &&
